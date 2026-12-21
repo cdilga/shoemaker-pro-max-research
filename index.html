@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoemaker Pro Max — Research Brief</title>
+<style>
+  html, body { margin:0; padding:0; background:transparent; color:var(--foreground); font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif); line-height:1.45; }
+  * { box-sizing:border-box; }
+  .wrap { max-width: 1120px; margin:0 auto; }
+  h1 { font-size: 1.9rem; line-height:1.15; margin: 0 0 6px; letter-spacing:-0.02em; }
+  h2 { font-size: 1.32rem; margin: 22px 0 8px; letter-spacing:-0.01em; }
+  h3 { font-size: 1.04rem; margin: 16px 0 6px; }
+  h4 { font-size: 0.92rem; margin: 12px 0 4px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted-foreground); }
+  p { margin: 6px 0 10px; }
+  .sub { color:var(--muted-foreground); font-size:0.95rem; margin-bottom:12px; }
+  .small { font-size:0.82rem; }
+  .muted { color:var(--muted-foreground); }
+  a { color: var(--info, var(--primary)); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  code, .mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size:0.85em; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 14px; }
+  .chip { border:1px solid var(--border); border-radius:999px; padding:3px 10px; font-size:0.76rem; color:var(--muted-foreground); background:var(--secondary); }
+  .chip b { color:var(--foreground); font-weight:600; }
+  nav { display:flex; flex-wrap:wrap; gap:6px; margin: 12px 0 16px; }
+  nav button { font: inherit; font-size:0.8rem; cursor:pointer; padding:6px 11px; border-radius:999px; border:1px solid var(--border); background:var(--secondary); color:var(--foreground); }
+  nav button:hover { border-color: var(--ring, var(--border)); }
+  nav button.on { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); font-weight:600; }
+  .panel { display:none; animation: fade .12s ease; }
+  .panel.on { display:block; }
+  @keyframes fade { from{opacity:0} to{opacity:1} }
+  .grid { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .grid2 { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius, 10px); padding:16px; }
+  .card h3:first-child, .card h4:first-child { margin-top:0; }
+  .callout { border-left:3px solid var(--primary); padding:8px 12px; background:var(--secondary); border-radius:0 var(--radius, 8px) var(--radius, 8px) 0; margin:10px 0; font-size:0.92rem; }
+  .warn { border-left-color: var(--warning, #d97706); }
+  .bad { border-left-color: var(--destructive, #dc2626); }
+  .good { border-left-color: var(--success, #16a34a); }
+  .tw { overflow-x:auto; margin:8px 0 12px; border:1px solid var(--border); border-radius:var(--radius, 8px); }
+  table { border-collapse:collapse; width:100%; font-size:0.85rem; }
+  th, td { padding:7px 9px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  th { background:var(--secondary); font-weight:600; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted-foreground); white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  td.num, th.num { text-align:right; white-space:nowrap; }
+  ul, ol { margin:6px 0 10px; padding-left:20px; }
+  li { margin:3px 0; }
+  .kpi { font-size:1.55rem; font-weight:700; letter-spacing:-0.02em; line-height:1.1; }
+  .kpi-label { font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted-foreground); margin-bottom:3px; }
+  .kpis { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin:12px 0; }
+  .kpis .card { padding:14px; }
+  .pill { display:inline-block; font-size:0.7rem; font-weight:700; padding:2px 7px; border-radius:999px; letter-spacing:0.03em; vertical-align:middle; }
+  .p-good { background: color-mix(in srgb, var(--success, #16a34a) 18%, transparent); color: var(--success, #16a34a); }
+  .p-mid { background: color-mix(in srgb, var(--warning, #d97706) 18%, transparent); color: var(--warning, #b45309); }
+  .p-bad { background: color-mix(in srgb, var(--destructive, #dc2626) 16%, transparent); color: var(--destructive, #dc2626); }
+  .btns { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px; }
+  .btns button { font:inherit; font-size:0.8rem; cursor:pointer; padding:6px 11px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--foreground); }
+  .btns button.on { background:var(--primary); color:var(--primary-foreground); border-color:var(--primary); font-weight:600; }
+  .calc label { display:block; font-size:0.78rem; color:var(--muted-foreground); margin:8px 0 2px; }
+  .calc input { width:100%; font:inherit; padding:6px 8px; border-radius:8px; border:1px solid var(--border); background:var(--background); color:var(--foreground); }
+  .calc .out { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; margin-top:12px; }
+  .calc .out div { background:var(--secondary); border-radius:8px; padding:10px; }
+  .calc .out b { display:block; font-size:1.22rem; }
+  .calc .out span { font-size:0.72rem; color:var(--muted-foreground); text-transform:uppercase; letter-spacing:0.04em; }
+  .barrow { display:grid; grid-template-columns: 150px 1fr 56px; align-items:center; gap:8px; font-size:0.8rem; margin:4px 0; }
+  .bar { height:16px; border-radius:4px; background:var(--chart-2, var(--primary)); }
+  .bar.alt { background:var(--chart-1, var(--info)); }
+  .bar.alt2 { background:var(--chart-4, var(--warning)); }
+  .chart { padding:6px 0; height:auto; }
+  .checklist label { display:flex; gap:8px; align-items:flex-start; padding:6px 0; border-bottom:1px dashed var(--border); font-size:0.88rem; cursor:pointer; }
+  .checklist input { margin-top:3px; accent-color: var(--primary); }
+  .checklist label:last-child { border-bottom:none; }
+  .timeline { border-left:2px solid var(--border); margin-left:8px; padding-left:16px; }
+  .timeline .item { margin-bottom:12px; position:relative; }
+  .timeline .item::before { content:""; position:absolute; left:-22px; top:5px; width:9px; height:9px; border-radius:50%; background:var(--primary); }
+  .svgbox { background:var(--card); border:1px solid var(--border); border-radius:var(--radius,10px); padding:12px; margin:10px 0; overflow-x:auto; }
+  .svgbox svg { display:block; max-width:100%; height:auto; }
+  details { border:1px solid var(--border); border-radius:8px; padding:8px 12px; margin:8px 0; background:var(--card); }
+  summary { cursor:pointer; font-weight:600; font-size:0.9rem; }
+  details[open] summary { margin-bottom:8px; }
+  .split { display:grid; grid-template-columns: 1.15fr 0.85fr; gap:12px; }
+  @media (max-width: 760px){ .split { grid-template-columns:1fr; } }
+  .filelink { display:flex; flex-direction:column; gap:2px; }
+  .foot { margin-top:22px; padding-top:12px; border-top:1px solid var(--border); font-size:0.78rem; color:var(--muted-foreground); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Shoemaker Pro Max</h1>
+  <div class="sub">Research brief for custom, multi-material 3D-printed shoes — soles, uppers, scanning, simulation and a 600 km service target. Compiled 21 Dec 2026 · Australia (AUD unless noted). 12 research tracks synthesised; full sourced notes in <span class="mono">research/</span>.</div>
+  <div class="chips">
+    <span class="chip">600 km target ≈ <b>250k–430k cycles/shoe</b></span>
+    <span class="chip">Complete pair materials <b>A$55–145</b></span>
+    <span class="chip">Printer time <b>20–55 h/pair</b></span>
+    <span class="chip">Fit target: <b>US/AUS 9 → largest 12</b></span>
+    <span class="chip">Capable start <b>≈A$3k</b> · complete <b>≈A$6k</b></span>
+    <span class="chip">Hardware: <b>toolchanger</b> for soft TPU, not AMS</span>
+  </div>
+
+  <nav id="nav">
+    <button class="on" data-t="start">Start here</button>
+    <button data-t="printers">Printers</button>
+    <button data-t="materials">Materials</button>
+    <button data-t="sole">Sole &amp; biomech</button>
+    <button data-t="scanning">Scanning &amp; pressure</button>
+    <button data-t="software">CAD / FEA</button>
+    <button data-t="uppers">Uppers &amp; knitting</button>
+    <button data-t="printed">Printed uppers / non-planar</button>
+    <button data-t="durability">Durability &amp; testing</button>
+    <button data-t="products">Market &amp; ecosystem</button>
+    <button data-t="usecases">Use-case picker</button>
+    <button data-t="orthotics">Orthotics</button>
+    <button data-t="plan">Build plan &amp; costs</button>
+    <button data-t="sources">Sources</button>
+  </nav>
+
+  <!-- ================= START ================= -->
+  <section class="panel on" id="p-start">
+    <h2>The verdict in one screen</h2>
+    <div class="callout good"><b>Build a repairable hybrid cupsole first:</b> a printed TPU graded-lattice midsole with a replaceable rubber tread and printed cupsole rim/stitch channel, a strobel-lasted engineered-mesh upper (donor upper for the first builds), and a removable custom insole. Print the fit-critical and custom parts; buy or sew the upper. Do not start with a fully printed shoe.</div>
+
+    <div class="grid">
+      <div class="card"><h4>1 · Most zoning is geometry, not material count</h4><p>One TPU (90–95A) with zone-specific gyroid/TPMS density, walls and thickness gets most of the cushion/stability map. Add materials second: 75–85A or foaming TPU comfort zones, PEBA in the forefoot, PA12-CF shank, rubber tread. Buy a second extruder only after a single-TPU test sole survives 100 km.</p></div>
+      <div class="card"><h4>2 · Printer choice hinges on bed size + soft TPU</h4><p>For a <b>US/AUS 9 to largest 12</b> sole (~290–300 mm and ~320–330 mm outer length) the 256 mm beds (Bambu P3C/X2D, Prusa CORE One) <b>cannot print a one-piece sole flat</b> — even US 9 needs ~305 mm square. Fit-safe options: <b>QIDI Max4</b> (A$1,449, 390 mm, single-nozzle TPU ≥95A), <b>Prusa XL+ dual</b> (360 mm, independent dual extrusion), or <b>Bambu H3C</b> (330 mm, best soft multi-material, fits US 9 to ~10.5; verify US 12). AMS/CFS/QIDI Box changers cannot feed cushion-grade TPU; true multi-hardness needs a toolchanger with a dedicated 2.85 mm flex tool. <b>AMS is for rigid parts, PLA support and colour.</b></p></div>
+      <div class="card"><h4>3 · 600 km is unproven — engineer for serviceability</h4><p>No controlled public evidence shows a printed sole matching EVA/rubber for 600 km. Make the <b>outsole and insole replaceable</b>; let the printed midsole set the life. Plan for ≥300k running-equivalent cycles on coupons, wet-grip testing, and a logged 600 km wear trial against a commercial control. Report “distance to first repair” separately from “service life”.</p></div>
+      <div class="card"><h4>4 · Keep the sole in one polymer family</h4><p>TPU grades (60A → 75D) fuse to each other like one part. TPU bonds <b>weakly</b> to PLA/PETG (use PLA as support interface, not structure). Foaming TPU and PEBA give density/rebound variation; CF/GF fill belongs in rigid heel counters/shanks, never in flex zones. Prefer <b>polyether TPU</b> for sweat/wet life.</p></div>
+      <div class="card"><h4>5 · Measure before designing</h4><p>The Athlete’s Foot AU uses a <b>Volumental “MyFit 3D”</b> scanner (free; no pressure data) — ask for the STL files and measurement sheet. Add callipers, seated + standing captures, and a clinic or commercial in-shoe pressure session. DIY sensors (Velostat/FSR) are relative-only; don’t treat them as a safety check.</p></div>
+      <div class="card"><h4>6 · Software: own the glue code</h4><p>No affordable suite goes scan → last → graded lattice → FEA → multi-material 3MF. Start <b>slicer-native</b> (4–6 zone bodies, modifier-mesh infill + filament per zone), then explicit TPMS lattices. Free stack: CloudCompare/PyMeshLab → Blender 5.x + Python → Python SDF lattice → PrePoMax/CalculiX (hyperfoam calibrated to coupons) → Orca/Bambu Studio.</p></div>
+    </div>
+
+    <h2>The recommended architecture</h2>
+    <div class="svgbox">
+      <svg viewBox="0 0 900 330" width="900" height="330" role="img" aria-label="Cross-section of a hybrid cupsole shoe">
+        <!-- upper -->
+        <path d="M210 150 C235 70 330 38 430 55 C505 68 540 110 590 112 C655 114 690 102 730 128 C752 142 760 158 760 170 L210 170 Z" fill="var(--secondary)" stroke="var(--border)" stroke-width="2"/>
+        <path d="M250 150 C275 95 345 67 430 80 C500 91 535 128 595 130 C645 132 678 122 712 140" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="7 5"/>
+        <text x="290" y="55" font-size="13" fill="var(--foreground)">Engineered mesh / spacer-knit upper (strobel-lasted)</text>
+        <text x="610" y="90" font-size="12" fill="var(--muted-foreground)">printed TPU cage / welded overlays</text>
+        <!-- insole -->
+        <rect x="250" y="150" width="460" height="16" rx="7" fill="var(--chart-5, var(--warning))" opacity="0.55"/>
+        <text x="260" y="185" font-size="12" fill="var(--foreground)">Replaceable footbed / orthotic (3–4.5 mm)</text>
+        <!-- midsole carrier with lattice dots -->
+        <path d="M196 186 L756 186 L756 234 C756 262 730 278 690 278 L242 278 C212 278 196 262 196 234 Z" fill="var(--secondary)" stroke="var(--border)" stroke-width="2"/>
+        <g fill="var(--primary)" opacity="0.5">
+          <circle cx="270" cy="215" r="5"/><circle cx="300" cy="232" r="5"/><circle cx="330" cy="212" r="5"/><circle cx="360" cy="234" r="5"/><circle cx="390" cy="214" r="5"/><circle cx="420" cy="236" r="5"/><circle cx="450" cy="215" r="5"/><circle cx="480" cy="234" r="5"/><circle cx="510" cy="214" r="5"/><circle cx="540" cy="236" r="5"/><circle cx="570" cy="215" r="5"/><circle cx="600" cy="234" r="5"/><circle cx="630" cy="214" r="5"/><circle cx="660" cy="236" r="5"/><circle cx="690" cy="216" r="5"/><circle cx="720" cy="232" r="5"/>
+        </g>
+        <text x="300" y="262" font-size="13" fill="var(--foreground)">Graded TPU lattice midsole (85–95A, 20–45% relative density by zone)</text>
+        <!-- rubber tread patches -->
+        <rect x="206" y="278" width="180" height="20" rx="6" fill="var(--chart-2, var(--primary))"/>
+        <rect x="470" y="278" width="230" height="20" rx="6" fill="var(--chart-2, var(--primary))"/>
+        <text x="236" y="293" font-size="11" fill="var(--background)">replaceable rubber heel pad</text>
+        <text x="512" y="293" font-size="11" fill="var(--background)">replaceable rubber forefoot pad</text>
+        <!-- cupsole rim & stitch -->
+        <path d="M196 186 L196 238 C196 264 214 282 244 282" fill="none" stroke="var(--chart-4, var(--warning))" stroke-width="7" stroke-linecap="round"/>
+        <path d="M756 186 L756 238 C756 264 738 282 708 282" fill="none" stroke="var(--chart-4, var(--warning))" stroke-width="7" stroke-linecap="round"/>
+        <text x="70" y="170" font-size="12" fill="var(--muted-foreground)">printed cupsole rim</text>
+        <text x="70" y="186" font-size="12" fill="var(--muted-foreground)">(8–15 mm upstand,</text>
+        <text x="70" y="202" font-size="12" fill="var(--muted-foreground)">stitch channel + glue)</text>
+        <line x1="164" y1="178" x2="194" y2="210" stroke="var(--muted-foreground)" stroke-width="1.2"/>
+        <!-- ground line -->
+        <line x1="100" y1="302" x2="820" y2="302" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="790" y="320" font-size="11" fill="var(--muted-foreground)">ground</text>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Prototype stack recipe (walking / easy road, mm)</h3>
+        <div class="tw"><table>
+          <tr><th>Layer</th><th class="num">Heel</th><th class="num">Forefoot</th><th>Material / note</th></tr>
+          <tr><td>Rubber tread (replaceable)</td><td class="num">3.5</td><td class="num">3.5</td><td>Dense rubber pads at heel strike + toe-off; siped</td></tr>
+          <tr><td>Printed TPU carrier incl. skins</td><td class="num">15.5</td><td class="num">8.5</td><td>85A lattice first; 90/95A rails, 64D heel counter</td></tr>
+          <tr><td>Continuous foam layer</td><td class="num">6</td><td class="num">6</td><td>EVA/foam or foamed TPU; benchmark control</td></tr>
+          <tr><td>Strobel board</td><td class="num">1</td><td class="num">1</td><td>Upper closes to this</td></tr>
+          <tr><td>Removable insole / orthotic</td><td class="num">4</td><td class="num">4</td><td>1.5–2 mm printed base + replaceable top cover</td></tr>
+          <tr><td><b>Total under foot</b></td><td class="num"><b>30</b></td><td class="num"><b>23</b></td><td>8 mm drop; subtract 3.5 mm rubber for “under rubber”</td></tr>
+        </table></div>
+        <p class="small muted">Trial geometry window: walking 24–30 mm heel / 5–8 mm drop; easy road 28–36 mm / 5–10 mm drop; trail 24–32 / 4–8; gym-court 16–24 / 0–6. Measure the finished shoe — glue build compresses the drop.</p>
+      </div>
+      <div class="card">
+        <h3>First build ladder (don’t skip)</h3>
+        <ol>
+          <li><b>Coupons:</b> 40×40×20 mm lattice cubes across 3 patterns × 4 densities × 2 TPUs (24 cubes) → hardness, compression, rebound, 100k-cycle fatigue, peel.</li>
+          <li><b>Fit template:</b> print a PLA footbed + heel cup from the scan; wear standing; adjust in 1–2 mm steps.</li>
+          <li><b>Sandals/slides:</b> single TPU, modifier-mesh zones — learn printing and comfort with low material cost.</li>
+          <li><b>Donor-upper resole:</b> printed cupsole midsole/outsole bonded + stitched to a donor strobel upper; walk 25 km.</li>
+          <li><b>Multi-material sole:</b> add foaming/soft TPU zones and an encapsulated PA12-CF shank; 100 km wear gate.</li>
+          <li><b>Own upper:</b> pattern from the printed last, cut-and-sew mesh + TPU hot-melt overlays, printed heel counter.</li>
+          <li><b>600 km trial:</b> log every 50 km against an unworn commercial control.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="card"><div class="kpi-label">600 km running</div><div class="kpi">~250k</div><div class="small muted">impacts per shoe (1.2 m steps)</div></div>
+      <div class="card"><div class="kpi-label">600 km walking</div><div class="kpi">~430k</div><div class="small muted">impacts per shoe (0.7 m steps)</div></div>
+      <div class="card"><div class="kpi-label">Peak vertical load</div><div class="kpi">1.1–3 BW</div><div class="small muted">walk → run; sprint stress case ~5 BW</div></div>
+      <div class="card"><div class="kpi-label">Sole materials / pair</div><div class="kpi">A$23–61</div><div class="small muted">~470–800 g; whole pair A$55–145</div></div>
+    </div>
+
+    <h2>What to read first</h2>
+    <div class="grid">
+      <div class="card"><b>Deciding what printer to buy?</b><div class="small muted">Go to <a href="#" onclick="showTab('printers');return false;">Printers</a> — comparison matrix, soft-TPU feed reality, preset picker.</div></div>
+      <div class="card"><b>Choosing filament?</b><div class="small muted">Go to <a href="#" onclick="showTab('materials');return false;">Materials</a> — hardness ladder, PEBA/foaming TPU, bonding and a full zone map.</div></div>
+      <div class="card"><b>Worried about 600 km?</b><div class="small muted">Go to <a href="#" onclick="showTab('durability');return false;">Durability</a> — cycle calculator, standards, DIY rig and pass gates.</div></div>
+      <div class="card"><b>Want the creative options?</b><div class="small muted">Go to <a href="#" onclick="showTab('uppers');return false;">Uppers &amp; knitting</a> and <a href="#" onclick="showTab('printed');return false;">Printed uppers / non-planar</a>.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= PRINTERS ================= -->
+  <section class="panel" id="p-printers">
+    <h2>Printer hardware &amp; multi-material methods</h2>
+    <div class="callout"><b>Bottom line:</b> geometry (infill/lattice density + walls) does most of the zoning, so a single-material machine can go a long way. Extra polymers earn their keep when you want soft 75–85A/foamed comfort zones, a PEBA forefoot, and a stiff PA-CF shank in one job — and that needs <b>multiple independently fed direct-drive tools</b>, not an AMS swapping filament into one nozzle.</div>
+
+    <div class="card" style="margin:12px 0">
+      <h3>Fit envelope for this build: AUS/US men’s 9 → largest size 12</h3>
+      <p class="small">Estimates for an adult walking/running last with 12–16 mm length allowance, 2–4 mm width ease, cupsole rim and normal flare. <b>Confirm in the slicer with the real last outline before buying a printer.</b> US/AUS 9 ≈ EU 42.5–43, Mondopoint ~270 mm; US/AUS 12 ≈ EU 46.5, Mondopoint ~295 mm. At 270 mm foot length, 5th–95th percentile forefoot width is 94–110 mm (mean 102 mm).</p>
+      <div class="tw"><table>
+        <tr><th>Size</th><th>Foot length (MP)</th><th>Internal length (+ fit)</th><th>Outer sole footprint, incl. rim/flare (est.)</th><th>45° bounding square (no clearance)</th><th>Minimum square bed for one-piece flat print (~+10 mm clearance)</th></tr>
+        <tr><td><b>US/AUS 9</b></td><td>~270 mm</td><td>283–285 mm</td><td><b>~290–300 × 110–118 mm</b></td><td>~290–296 mm</td><td><b>~305 mm</b></td></tr>
+        <tr><td><b>US/AUS 12 (largest)</b></td><td>~295 mm</td><td>309–313 mm</td><td><b>~320–330 × 122–132 mm</b></td><td>~327–337 mm</td><td><b>~340 mm</b></td></tr>
+      </table></div>
+      <div class="tw"><table>
+        <tr><th>Printer bed</th><th>US 9 sole, flat</th><th>US 12 sole, flat</th><th>Verdict for this project</th></tr>
+        <tr><td>256 mm class: Bambu P3C, X2D; Prusa CORE One (250×220)</td><td><span class="pill p-bad">No</span> max ~252 mm at 45° with 110 mm width</td><td><span class="pill p-bad">No</span></td><td>Coupons, uppers, small parts only — <b>cannot print a one-piece US 9+ sole</b></td></tr>
+        <tr><td>270 mm: Snapmaker U1</td><td><span class="pill p-bad">No</span> (~296 &gt; 270)</td><td><span class="pill p-bad">No</span></td><td>Budget toolchanger for parts/smaller feet only</td></tr>
+        <tr><td>300–320 mm: K2 Pro (300³), QIDI Plus5 (320×320), H2D (325×320), H2C / H3C (330×320), A2L (330×320)</td><td><span class="pill p-good">Yes</span> (10–25 mm spare)</td><td><span class="pill p-mid">No / borderline</span> a 330 mm outline wants ~340 mm at 45°; H3C’s 330×320 is at the edge for a 320–325 mm outline</td><td>Fine for US 9–~10.5. For US 12 check the exact outline in the slicer; don’t assume H3C fits the largest pair</td></tr>
+        <tr><td>350–360 mm: K2 Plus / S1 Max (350³), Prusa XL+ dual (360³)</td><td><span class="pill p-good">Yes</span></td><td><span class="pill p-good">Yes</span> 330 + clearance fits; 45° box ~337 &lt; 350</td><td>Fit-safe for US 9–12. XL+ dual is the fit-safe two-material option</td></tr>
+        <tr><td>390 mm: QIDI Max4 (390×390×340)</td><td><span class="pill p-good">Yes</span></td><td><span class="pill p-good">Yes</span> generous margin</td><td>Cheapest fit-safe single-material machine for the whole 9–12 range</td></tr>
+      </table></div>
+      <p class="small muted"><b>Consequence for the shortlist:</b> the P3C (A$1,899) is great value but its 256 mm bed <b>rules it out as the sole printer</b> for US 9–12 one-piece soles. For this size range the shortlist is <b>QIDI Max4</b> (A$1,449, single-material value, fits all sizes), <b>Prusa XL+ dual</b> (fits all sizes, independent dual extrusion), or <b>Bambu H3C</b> (best soft multi-material, fits US 9 to ~10.5; verify US 12). A Max4 + H3C pairing covers both extremes; alternatively split-print a sole with a bonded/interlocked midfoot seam, which is not preferred because the join sits in the flex zone.</p>
+    </div>
+    <div class="btns" id="printerPresets">
+      <button class="on" data-p="single">QIDI Max4 — fits US 9–12, single-material</button>
+      <button data-p="dual">Prusa XL+ dual — fits US 12, 2 materials</button>
+      <button data-p="all">Bambu H3C — soft multi-material (size 9–10.5)</button>
+      <button data-p="value">Bambu P3C — uppers/coupons only (256 mm)</button>
+      <button data-p="budget">Budget entry (~A$1k) — parts / smaller shoes</button>
+      <button data-p="diy">Open-source / DIY (350–400 mm)</button>
+    </div>
+    <div class="card" id="printerPick"></div>
+
+    <h3>Comparison matrix (Dec 2026 snapshots)</h3>
+    <div class="tw"><table>
+      <tr><th>Printer / config</th><th>Price (AUD / USD)</th><th>Build volume &amp; temps</th><th>Multi-material method</th><th>Soft TPU verdict</th><th>Best for</th></tr>
+      <tr><td><b>Bambu Lab P3C</b> Combo</td><td>A$1,899 · US$1,149 (Combo)</td><td>256×256×260 · 300°C nozzle / 110°C bed · enclosed, no heater</td><td>SwapTek toolchanger: 7 docks, 5 PrintTools incl., AMS 3P, 6 s swaps</td><td><span class="pill p-good">Good</span> 2 open docks accept a 2.85 mm TPU tool rated to 75A (extra cost). Very little purge.</td><td><b>Ruled out for US 9–12 one-piece soles</b> (max ~252 mm at 45°). Great for uppers, coupons, smaller feet, companion parts.</td></tr>
+      <tr><td><b>Bambu Lab H3C</b> Combo</td><td>A$3,999 · US$2,499</td><td>330×320×325 · 350°C / 120°C / 65°C active chamber</td><td>SwapTek: 9 tools, AMS 3H (7 TPU bypass positions, 2 drying slots)</td><td><span class="pill p-good">Best</span> FlexFeed takes 1.75 and 2.85 mm; 75A tool; independent heated paths.</td><td>Best soft multi-material: fits US 9–~10.5 with margin; US 12 (320–330 mm outline) is <b>borderline — verify in slicer</b>.</td></tr>
+      <tr><td><b>QIDI Max4</b> (no Box)</td><td>A$1,449 · US$1,049 sale · ~A$1,800–2,100 all-in</td><td>390×390×340 · 370°C / 120°C / 65°C active</td><td>Single direct-drive nozzle; pause-at-layer or separate components</td><td><span class="pill p-mid">Limited</span> QIDI recommends 95A, warns <85A quality suffers. External dry feed + low drag helps.</td><td><b>Cheapest fit-safe machine for US 9–12</b> (390 mm bed). Single material; learn geometry zoning first.</td></tr>
+      <tr><td><b>QIDI Plus5</b></td><td>A$1,009 · US$699 (Combo US$899)</td><td>320×320×300 · 370°C / 120°C / 65°C</td><td>Single direct drive; optional QIDI Box up to 16 colours</td><td><span class="pill p-mid">Limited</span> 95A recommended; <85A affected. Box excludes generic TPU/95A/TPE and reviewers rate it weakly.</td><td>Fits US 9; US 12 does not (320 mm &lt; ~330–340 needed). Value enclosed single-material for size ≤~10.</td></tr>
+      <tr><td><b>Bambu Lab H2D</b></td><td>~A$2,499–3,100 · US$1,449–1,549</td><td>325×320×325 single / 300×320×325 dual · 350°C / 65°C</td><td>2 nozzles (left direct, right Bowden for support) + AMS 2 Pro</td><td><span class="pill p-mid">Partial</span> 85A/90A manual load, right nozzle only; 95A HF on left (>=90A). H2D-only high-flow TPU kit.</td><td>Fits US 9; US 12 doesn’t fit (325×320). Two-material jobs up to ~US 10.</td></tr>
+      <tr><td><b>Bambu Lab H2C</b></td><td>A$3,399–3,699 · US$1,999–2,199</td><td>330×320×320 · 350°C / 65°C</td><td>Vortek: 6 swappable hotends + main nozzle</td><td><span class="pill p-mid">Partial</span> 85A unsupported on Vortek; relies on AMS refeed for swaps. H3C supersedes it here.</td><td>Shared printers / nozzle-size changes. Same 330×320 bed as H3C: borderline for US 12.</td></tr>
+      <tr><td><b>Bambu Lab X2D</b></td><td>A$1,049 · US$599–649</td><td>256×256×260 · 300°C / 120°C / 65°C</td><td>Dual nozzle: left direct (TPU), right Bowden (support/2nd colour)</td><td><span class="pill p-good">OK</span> Primary nozzle takes TPU; auxiliary prints PLA supports.</td><td>Coupons, uppers, sandals, smaller feet — cannot fit a US 9+ sole flat (256 mm).</td></tr>
+      <tr><td><b>Prusa XL+ dual</b></td><td>US$2,980 dual · US$3,899 five · AU listings A$4,315–5,495</td><td>360×360×360 · 290°C / 120°C · open (enclosure optional)</td><td>Independent Nextruders (2 or 5 toolheads)</td><td><span class="pill p-good">Good</span> dual direct drive; long inlet path may need flex bypass; 1.75 mm flex must pass feed trial.</td><td><b>Independent dual extrusion that fits US 9–12</b> (360 mm bed). 290°C limit restricts some PA-CF.</td></tr>
+      <tr><td><b>Prusa CORE One+ INDX</b></td><td>US$1,699–2,249 (4/8 tools) · CORE One L+ later</td><td>~250×220×270 (L+ 298×275×330, after Feb 2027)</td><td>Bondtech INDX passive toolchanger (4 or 8 tools)</td><td><span class="pill p-mid">Check</span> good direct drive; verify soft-TPU tool support. Kit lists TPU.</td><td>CORE One bed ~250×220 can’t fit US 9+ soles; L+ (298×275×330, after Feb 2027) fits size 9, borderline 12.</td></tr>
+      <tr><td><b>Snapmaker U1</b></td><td>A$1,299 (JB Hi-Fi) · US$999</td><td>270×270×270 · enclosed</td><td>4 toolheads</td><td><span class="pill p-mid">90A+</span> tested ≥90A; <90A still being evaluated.</td><td>Proven shoe print (41 h 21 m, 704 g), but 270 mm bed can’t fit a US 9+ sole flat — parts/smaller feet only.</td></tr>
+      <tr><td><b>Creality K2 Plus / Pro</b>, <b>Anycubic Kobra S1 Max</b></td><td>K2 Plus A$1,699 bare / A$1,899 combo · K2 Pro A$949 · S1 Max ~A$1,386</td><td>K2 Plus 350³ / 350°C / 120°C / 60°C · Pro 300³ · S1 Max 350³ / 65°C</td><td>Single nozzle + CFS / ACE multi-filament</td><td><span class="pill p-bad">Not for soft</span> TPU must feed externally; CFS/ACE exclude <90–95A. Fine for rigid parts, supports, 95A HF.</td><td>K2 Plus / S1 Max (350 mm) fit US 9–12 single-material; K2 Pro (300 mm) size 9 only. Not multi-hardness soles.</td></tr>
+      <tr><td><b>Voron 2.4 / RatRig V-Core 4.1 / Sovol SV08</b> + toolchanger</td><td>Kit-dependent (SV08 base US$529 + conversion)</td><td>350–400 mm class</td><td>StealthChanger / TapChanger / IDEX</td><td><span class="pill p-mid">Build skill</span> short direct paths possible; budget engineering time for docks, offsets, recovery.</td><td>350–400 mm beds fit US 12; toolchanger builds allow multi-material; long tuning tail.</td></tr>
+    </table></div>
+
+    <h3>What actually feeds soft material</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>Feed reality by system</h4>
+        <ul class="small">
+          <li><b>Bambu AMS / AMS Lite / AMS 2 Pro:</b> Bambu TPU for AMS is 68D (semi-rigid). Ordinary 85–98A and foaming TPU must bypass. Fine for PA-CF, PLA support, 95A HF.</li>
+          <li><b>Prusa MMU3:</b> 5 filaments through one nozzle, US$369 kit; soft automatic swaps experimental — direct route for flex.</li>
+          <li><b>Creality CFS / CFS 2:</b> K2 Plus lists 90/95A; CFS 2 excludes even 64D TPU. External feed.</li>
+          <li><b>Anycubic ACE Pro / ACE 2 Pro:</b> requires ≥68D via ACE 2 Pro or ≥95A external.</li>
+          <li><b>QIDI Box / Elegoo CANVAS:</b> exclude soft TPU/TPE. Require a witnessed multi-spool flex test before buying for this.</li>
+          <li><b>Swaptek (P3C/H3C):</b> the only consumer system with a spec’d 2.85 mm flex tool down to 75A; H3C adds active drying (up to 85°C).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Before ordering — fit test</h4>
+        <p class="small">Import your actual left/right sole outlines, rotate 0–90°, add brim, prime tower, clamps and exclusion zones in the exact machine profile. A 330×115 mm rectangle needs 340×125 mm with 5 mm clearance; at 45° a 280×110 rectangle still needs ~276 mm. Printing upright changes layer loading and support needs — don’t assume the bed diagonal saves a small machine.</p>
+        <h4>Process settings that matter</h4>
+        <ul class="small">
+          <li>0.4 mm nozzle for fine upper lines; hardened 0.6 mm for soles; 0.2 mm layers.</li>
+          <li>Soft TPU 20–40 mm/s (2–4 mm³/s); 95A 6–12 mm³/s → <b>≈10–28 h per shoe, 20–55 h per pair</b> at ~200 cm³.</li>
+          <li>Print flat, outsole-down; PLA interface support (0–0.2 mm gap); never same-TPU or PETG supports.</li>
+          <li>Textured PEI + glue-stick release; bed 50–60°C; retraction off or ≤0.5–1 mm.</li>
+          <li>Dry TPU 70°C/6–8 h; print from a dry box; store <20% RH. PA/PAHT-CF 80°C/12 h.</li>
+          <li>Purge math: 250 mm³ flush × 300 swaps = 75 cm³ wasted on a single-nozzle AMS — half a sole. Toolchangers only need a tiny prime tower.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Outsourcing &amp; industrial routes</h3>
+    <div class="tw"><table>
+      <tr><th>Route</th><th>What it is</th><th>Use / cost signal</th></tr>
+      <tr><td>HP MJF / SLS TPU powder</td><td>Ultrasint TPU01 / HP 3D HR TPU 01 / Estane M88A (88A, 8–8.5 MPa tensile, 62–63% rebound, min wall 0.8 mm), EOS TPU 1301 (86A), Farsoon FS1092A-TPU</td><td>Best route to complex lattices without support; one chemistry per build; powder cleanout paths needed. Budget <b>A$150–400 per single powder-bed sole</b> (US$60–250/shoe estimate) until quotes arrive; 2–4 weeks delivered from overseas.</td></tr>
+      <tr><td>Print bureaus</td><td>JLC3DP FDM TPU from US$3 (250 mm cube, 72 h), PCBWay, Craftcloud, Xometry (MJF TPU 88A), Shapeways (MJF TPU up to 284×380×380), Fictiv, Protolabs (70A)</td><td>Good for <b>benchmark parts and one-off coupons</b>; upload the same STL and request mass, finish, build time, delivered cost. Not for iteration — turnaround kills the loop.</td></tr>
+      <tr><td>DLP/LCD &amp; Carbon DLS</td><td>Formlabs Flexible 80A V2, LOCTITE IND402 high-rebound, Carbon EPU 41 (adidas 4D precedent)</td><td>Good for flexible prototypes/lattice inserts; watch trapped uncured resin and aged tear/rebound data.</td></tr>
+      <tr><td>PolyJet / voxel</td><td>Stratasys Agilus30 (30A) and digital blends</td><td>Graded-feel fit models only; not proven for fatigue/abrasion.</td></tr>
+    </table></div>
+    <p class="small muted">Full notes: <a href="printers-hardware-multimaterial.md">research/printers-hardware-multimaterial.md</a> · <a href="07-execution-workflow-budget-safety.md">07-execution-workflow-budget-safety.md</a></p>
+  </section>
+
+  <!-- ================= MATERIALS ================= -->
+  <section class="panel" id="p-materials">
+    <h2>Materials — the filament matrix</h2>
+    <div class="callout"><b>Rule #1:</b> keep the load-bearing sole in the <b>TPU family</b> — TPU grades 60A–75D co-print and fuse like one part. TPU bonds weakly to PLA/PETG/ABS (studies show PLA–TPU delaminating), so use <b>PLA only as a release/support interface</b>. <b>Rule #2:</b> fibre (CF/GF) belongs in rigid heel counters, shanks, toe bumpers and cleat bases — never in zones that flex each step.</div>
+
+    <div class="split">
+      <div class="card">
+        <h3>Hardness ladder — where each grade belongs</h3>
+        <div class="tw"><table>
+          <tr><th>Shore</th><th>Solid Young’s modulus (est.)</th><th>Shoe role</th></tr>
+          <tr><td>60A</td><td>~3.6 MPa</td><td>Comfort top layer, sock-liner/collar padding</td></tr>
+          <tr><td>70A</td><td>~5.5 MPa</td><td>Insole top, tongue/collar pads</td></tr>
+          <tr><td>78–85A</td><td>~8–13 MPa</td><td>Midsole cushioning lattice, heel crash pad</td></tr>
+          <tr><td>90A</td><td>~21 MPa</td><td>Midsole stability / medial post, light-user outsole</td></tr>
+          <tr><td>95–98A</td><td>~44 MPa+ (UltiMaker 95A: 67 XY / 56 Z MPa)</td><td>Outsole wear skin, lattice skins, sidewalls</td></tr>
+          <tr><td>64–68D</td><td>~1190 MPa XY (Bambu TPU for AMS)</td><td>Heel counter, torsion bar, toe bumper, cleat bases</td></tr>
+          <tr><td>75D</td><td>semi-rigid</td><td>Heel clip, shank, eyelet stays (Armadillo)</td></tr>
+        </table></div>
+        <p class="small muted">Hardness describes solid feedstock, not a lattice. Lattice stiffness scales ~ρ² (bending-dominated) or ~ρ (stretch-dominated): a 20%-dense 90A gyroid behaves far softer than solid 85A.</p>
+      </div>
+      <div class="card">
+        <h3>Rebound / energy return (Bayshore, %)</h3>
+        <div class="chart" style="height:150px">
+          <div class="barrow"><span>PEBA 95A</span><div class="bar" style="width:78%"></div><b>~78%</b></div>
+          <div class="barrow"><span>PEBA 85A</span><div class="bar" style="width:62%"></div><b>62%</b></div>
+          <div class="barrow"><span>eTPU foam</span><div class="bar alt" style="width:62%"></div><b>60–63%</b></div>
+          <div class="barrow"><span>EVA (0.17)</span><div class="bar alt2" style="width:54%"></div><b>~54%</b></div>
+          <div class="barrow"><span>TPU filament (inferred)</span><div class="bar alt2" style="width:38%"></div><b>35–40%</b></div>
+        </div>
+        <p class="small muted">PEBA values are vendor claims; TPU is inferred from Siraya’s “up to twice as bouncy as TPU”. Foaming TPU/PEBA (0.48–0.9 g/cm³) gives density grading from one spool. Fatigue data for foamed filaments is largely unpublished — test your own.</p>
+      </div>
+    </div>
+
+    <h3>TPU / TPE product shortlist</h3>
+    <div class="tw"><table>
+      <tr><th>Product</th><th>Shore</th><th>Key specs / print notes</th><th>Price seen</th></tr>
+      <tr><td>Bambu TPU 85A / 90A</td><td>85A / 90A</td><td>Softest Bambu grades; <b>not AMS-loadable</b>, H2D right nozzle only, 85A unsupported on H2C Vortek; dry 70°C/8 h. No numeric TDS values.</td><td>~€44 / A$74–78 per kg</td></tr>
+      <tr><td>Bambu TPU 95A HF</td><td>95A</td><td>Tensile 27.3 XY / 22.3 Z MPa, >650% elongation; only TPU Bambu’s beam interlock officially supports.</td><td>~US$40–45/kg</td></tr>
+      <tr><td>Bambu TPU for AMS</td><td>68D</td><td>AMS-feedable semi-rigid; E 1190 MPa XY; heel counters, rails, torsion parts.</td><td>~US$35–45/kg</td></tr>
+      <tr><td>Bambu TPU 75A (2.85 mm)</td><td>75A</td><td>Ultra-soft, up to 10 mm³/s vendor claim; <b>H3C/P3C 2.85 mm tool only</b>; dry 70°C/8 h.</td><td>~US$35 tool; filament ~A$44</td></tr>
+      <tr><td>Prusament TPU 95A</td><td>95A</td><td><b>Polyether</b> (sweat/hydrolysis-resistant), elastic to −50°C, ISO 4649 abrasion published.</td><td>US$34.99 / 500 g</td></tr>
+      <tr><td>Polymaker PolyFlex TPU95 / TPU95-HF / TPU90</td><td>95A / ~98A / 90A</td><td>Elongation 551–639%; TPU95-HF high flow 26.6 MPa.</td><td>~US$30–35/kg</td></tr>
+      <tr><td>NinjaTek NinjaFlex / Cheetah / Armadillo</td><td>85A / 95A / 75D</td><td>660% / 580% / 295% elongation; direct drive essential; Armadillo is the rigid TPU option.</td><td>~US$40–55 per 0.5–0.75 kg</td></tr>
+      <tr><td>Recreus Filaflex 60A / 70A / 82A</td><td>60–82A</td><td>Very soft, slow; soft path needed; Foamy version below.</td><td>~€30–40 / 0.5 kg</td></tr>
+      <tr><td>Siraya Flex TPU 64D</td><td>64D</td><td>Wear-resistant semi-rigid; original AMS compatible.</td><td>—</td></tr>
+      <tr><td>Sunlu TPU 90A / 95A · eSUN eTPU-95A</td><td>90–95A</td><td>Budget learning stock; dry per vendor.</td><td>US$22/kg (3 kg MOQ) · ~€34/kg</td></tr>
+      <tr><td>Envalior Arnitel ID2045 (TPC/TPEE)</td><td>~86A (34D)</td><td>UV/chemical/heat resistant to ~140°C, ~50% bio-based; patchy stock.</td><td>~€ per 0.5 kg</td></tr>
+      <tr><td>taulman PCTPE</td><td>~60D</td><td>Mostly discontinued/unavailable — skip.</td><td>—</td></tr>
+    </table></div>
+
+    <h3>Foaming TPU and PEBA — density &amp; rebound with one spool</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>Foaming TPU (temperature/flow sets density)</h4>
+        <div class="tw"><table>
+          <tr><th>Product</th><th>Range</th><th>Density</th><th>Print / price</th></tr>
+          <tr><td>colorFabb varioShore TPU</td><td>92A → ~55A foamed</td><td>1.2–1.3 → 0.7–0.9 g/cm³ (1.4–1.6×)</td><td>190–250°C, 60–70% flow, ~€40–45 / 0.7 kg</td></tr>
+          <tr><td>Recreus Filaflex Foamy</td><td>78A → 51A</td><td>1.05 → 0.709 g/cm³ at 70% flow / 250°C</td><td>~250°C, ~€35 / 0.6 kg</td></tr>
+          <tr><td>Siraya TPU Air</td><td>63A → 85A</td><td>—</td><td>~US$40–50</td></tr>
+          <tr><td>Siraya Roamr TPU Air HR 80A/85A</td><td>80A / 85A</td><td>Rebound 48–50% (vendor) vs ~25% (sponsored article) — unresolved</td><td>Footwear-specific; US Amazon first</td></tr>
+        </table></div>
+        <p class="small muted">No published cyclic fatigue data for foamed FDM TPU. Expect more permanent set than solid-strut lattices; keep out of the main cushioning zone until tested.</p>
+      </div>
+      <div class="card">
+        <h4>PEBA filament (now real, 2025–26)</h4>
+        <div class="tw"><table>
+          <tr><th>Product</th><th>Shore</th><th>Rebound / density</th><th>Price</th></tr>
+          <tr><td>Siraya Rebound PEBA 85A</td><td>85A</td><td>62% (ASTM D2632), ~1.0</td><td>US$59.99 / 800 g</td></tr>
+          <tr><td>Siraya Rebound PEBA 95A</td><td>95A</td><td>~78% (vendor), 395% elong., −60°C flex</td><td>~US$62–66/kg</td></tr>
+          <tr><td>Siraya Rebound PEBA Air (foaming)</td><td>70–95A (temp)</td><td>0.55–0.73 g/cm³, 60%</td><td>US$69.99 / 800 g</td></tr>
+          <tr><td>eSUN PEBA 85A / 90A</td><td>85/90A</td><td>Up to 70% (85A); >520% elong. (90A)</td><td>~A$50–60 / 800 g</td></tr>
+          <tr><td>eSUN PEBA-LW (foaming) · Spectrum PEBA · MatterHackers PEBA 90A</td><td>various</td><td>0.48 g/cm³ fully foamed · 92A · 90A/70%</td><td>~US$55 / €40 / —</td></tr>
+        </table></div>
+        <p class="small muted"><b>Use:</b> propulsion/forefoot spring inside a TPU skin; not an outsole. Absorbs moisture like nylon — print from dry box. <b>PEBA↔TPU co-print bond is uncharacterised</b> — peel-test it.</p>
+      </div>
+    </div>
+
+    <h3>Fibre-filled TPU &amp; rigid composites (shanks, plates, counters)</h3>
+    <div class="tw"><table>
+      <tr><th>Material</th><th>Examples</th><th>Stiffness / properties</th><th>Use &amp; warnings</th></tr>
+      <tr><td>TPU-GF (15% short glass)</td><td>QIDI TPU-GF 67D (A$59.99/kg), Siraya Fibreheart TPU-GF >64D</td><td>Semi-rigid; 240–270°C; dry 50–60°C</td><td>Heel counter, torsion bar, toe bumper, cleat base. Abrasive to brass/AMS paths; hardened nozzle. No flex zones.</td></tr>
+      <tr><td>TPU-CF 95A–70D</td><td>Siddament TPU-CF 95A, Flex Hard CF 70D</td><td>Raises modulus modestly; 20% CF ≈ +6 Shore A</td><td>Stiff, abrasion-resistant inserts. Lowers elongation &amp; flex-fatigue life — fibre ends start cracks.</td></tr>
+      <tr><td>PA12-CF / PAHT-CF</td><td>Bambu PAHT-CF, Polymaker PA12-CF</td><td>~4–6 GPa; low water uptake; stable when wet; Z strength weak (~21 MPa)</td><td><b>Shank / captured plate choice.</b> Dry + enclosure. Mechanically capture (pocket/dovetail/through-pins) — bonds poorly to TPU.</td></tr>
+      <tr><td>PA6-CF</td><td>Polymaker PA6-CF</td><td>8.6 GPa XY dry → ~5.7 conditioned (some grades drop to ~0.5 wet)</td><td>Tough but loses most stiffness in a sweaty shoe — avoid for shanks.</td></tr>
+      <tr><td>PETG-CF / PET-CF</td><td>Bambu PETG-CF ~2.9 GPa</td><td>Easy, medium stiffness</td><td>Brittle under repeat bending, creeps warm (~74°C) — avoid flexing parts.</td></tr>
+      <tr><td>PLA-CF · PPS-CF</td><td>— · Polymaker Fiberon</td><td>PLA creeps/brittle; PPS-CF very high, 300°C+</td><td>PLA-CF avoid; PPS-CF overkill.</td></tr>
+    </table></div>
+    <p class="small muted">Reality check: printed short-fibre plates reach ~3–9 GPa; continuous laminated carbon plates are several times stiffer. If you want a true propulsion plate, buy/laminate one and enclose it in the TPU midsole. Skip carbon initially — a short nylon/TPU shank heel-to-midfoot gives most of the stability.</p>
+
+    <h3>Multi-material bonding — what fuses and what peels</h3>
+    <div class="tw"><table>
+      <tr><th>Interface</th><th>Co-print bond</th><th>Evidence / recommendation</th></tr>
+      <tr><td>TPU ↔ TPU (any hardness 60A–75D)</td><td><span class="pill p-good">Excellent</span></td><td>Same chemistry, fuses like one part. Overlap boundaries 2–3 perimeters or interleave layers.</td></tr>
+      <tr><td>TPU ↔ foaming TPU</td><td><span class="pill p-good">Good</span></td><td>Same base polymer; print a dense skin over the foamed core.</td></tr>
+      <tr><td>TPU ↔ PEBA</td><td><span class="pill p-mid">Unknown</span></td><td>No published data — peel/lap-shear test before relying on it.</td></tr>
+      <tr><td>TPU ↔ nylon / PA-CF</td><td><span class="pill p-mid">Good (informal)</span></td><td>Informal screen says nylon “worked well” with TPU; verify. Still prefer mechanical capture.</td></tr>
+      <tr><td>TPU ↔ PLA</td><td><span class="pill p-bad">Weak</span></td><td>Interface delaminates (Springer 2025). Perfect as <b>support interface</b> (light-coloured PLA) — bad as structure.</td></tr>
+      <tr><td>TPU ↔ PETG / ABS/PC</td><td><span class="pill p-bad">Weak</span></td><td>Mechanical interlock only; not for shoes.</td></tr>
+      <tr><td>Upper ↔ sole (not co-print)</td><td>—</td><td>PU/contact cement + primer, or TPU hot-melt film; plus stitching/mechanical lock. See Build plan.</td></tr>
+    </table></div>
+
+    <h3>Zone map v1 — all-TPU core, add-ons second</h3>
+    <div class="tw"><table>
+      <tr><th>Zone</th><th>First choice → alternative</th><th>Form</th></tr>
+      <tr><td>Outsole wear skin (heel strike, toe-off)</td><td>Prusament TPU 95A (polyether) or Bambu TPU 95A HF → Polymaker TPU95-HF (~98A)</td><td>2.5–4 mm solid, lugs + sipes, contrasting wear-indicator layer</td></tr>
+      <tr><td>Midfoot outsole / flex grooves</td><td>TPU 90–95A</td><td>1.5–2 mm solid, no fibre</td></tr>
+      <tr><td>Heel cushioning lattice</td><td>TPU 85A–90A → Roamr 80A foamed</td><td>Graded gyroid/TPMS 15–30% relativity density; stiffer medially if needed</td></tr>
+      <tr><td>Forefoot propulsion</td><td>PEBA 85–95A → TPU 90A</td><td>Lattice wrapped in TPU skin; PEBA is rebound, not wear</td></tr>
+      <tr><td>Comfort layer / top-sheet</td><td>Foaming TPU (0.7–0.9 g/cm³) or 60–70A solid</td><td>3–5 mm, contoured from scan; replaceable</td></tr>
+      <tr><td>Medial post / stability rails</td><td>TPU 95A or 64D sidewall</td><td>Solid rails fused into lattice</td></tr>
+      <tr><td>Heel counter</td><td>TPU 64–68D → TPU-GF 64–67D</td><td>Fused to softer TPU collar in one print</td></tr>
+      <tr><td>Shank / torsion plate</td><td>PA12-CF (PAHT-CF), mechanically captured → continuous carbon insert</td><td>Captured in TPU pocket, not co-printed</td></tr>
+      <tr><td>Supports</td><td>PLA interface layers (light colour) or self-supporting ≥45°</td><td>Release cleanly because bond is weak</td></tr>
+      <tr><td>Upper reinforcements</td><td>TPU 85–95A printed onto polyester/nylon mesh</td><td>Eyestays, toe cap, heel skin</td></tr>
+    </table></div>
+
+    <div class="callout warn"><b>Safety:</b> TPU decomposition starts ~230°C; SDS lists isocyanates, HCN, CO, NOx. Foaming grades print at 230–270°C — at/above that onset. Use an enclosed printer with HEPA + activated carbon <b>vented outdoors</b> (or a well-ventilated non-living space), low end of the temperature window, never a bedroom. Wet-sand/cut CF/GF with P2/N95 + glasses; nitrile gloves for contact cement. Colourants/additives can irritate skin — wear socks, patch-test.</div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Durability evidence vs 600 km</h4>
+        <ul class="small">
+          <li><b>600 km</b> ≈ 250k impacts/foot running (1.2 m steps) or 430k walking (0.7 m steps). Bench ≥300k running-equivalent + 500k walking-equivalent.</li>
+          <li><b>EVA studies conflict:</b> +4.9% peak force at 500 km in one in-vivo study; another found peak pressure doubled by 500 km; 1985 study ~70% shock absorption retained at ~800 km.</li>
+          <li><b>PEBA:</b> best rebound, least durable; one lab study’s running-economy advantage over EVA was gone by 450 km (14.87→15.21 W/kg vs EVA 15.15→15.13, n=22).</li>
+          <li><b>TPU foam:</b> slowest degradation of five foams over 200k severe cycles, yet lost 25% peak stress and 40% absorbed energy (Aimar).</li>
+          <li><b>Printed TPU honeycombs:</b> ~30% rigidity and 50% absorbed-energy loss by 100k cycles (2 Hz). Patent data: TPU/PEBA lattices show EVA-like permanent set after 100k cycles.</li>
+          <li><b>Red flag:</b> one FDM TPU midsole study reports cushioning loss after ~45 km (paywalled — read full text before trusting geometry).</li>
+          <li><b>Mullins softening:</b> neat TPU modulus fell ~60% in the first 10 cycles at high stress — <b>pre-condition</b> soles with a few hundred cycles before measuring/fitting.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Hygiene, abrasion, anisotropy</h4>
+        <ul class="small">
+          <li><b>Hydrolysis:</b> prefer polyether TPU (Prusament states it; ask others). Polyester TPU needs grade-specific evidence for sweaty/wet use. Aromatic TPU yellows under UV (cosmetic).</li>
+          <li><b>Cold:</b> 4DFWD lattice stiffened +21% in a freezer; PEBA flexible to −60°C, polyether TPU to −50°C.</li>
+          <li><b>Anisotropy:</b> 95A HF 27.3 XY vs 22.3 Z MPa; across-raster failures at ~5 MPa vs ~20 MPa along. Print flat; beware sidewall peel at toe spring/heel bevel; use continuous perimeters + 0.15–0.2 mm layers.</li>
+          <li><b>Abrasion:</b> Ultrafuse TPU 95A ISO 4649 loss 64 mm³; ISO 815 compression set 38% (23°C/72 h) but 90% at 70°C/24 h. Occupational tread wear 6.7 mm³/km (1.7–20) → 1–12 cm³/shoe over 600 km.</li>
+          <li><b>Grip:</b> TPU wet grip is its weakness vs soft rubber — use sipes/lugs and bonded rubber patches at heel and forefoot for road use.</li>
+          <li><b>Design:</b> struts thicker and more numerous, rounded nodes radius ≥0.5 mm, wall multiples of line width, moderate strain 25–35% at peak load; 2.5–4 mm solid outsole skin.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>First material order (~US$450–600 + US$150–300 drying/filtration)</h4>
+      <p class="small">Bambu or Prusament 95A (polyether) ×2 kg · TPU 85A ×1 · TPU 90A ×1 · TPU for AMS 68D ×1 · Siraya Rebound PEBA 85A ×1 · Roamr TPU Air HR 80A or varioShore ×1 · PAHT-CF ×0.5 kg · heated dry box + filament dryer · hardened nozzle · enclosure filtration.</p>
+      <p class="small muted"><b>Avoid:</b> PLA/PETG/PLA-CF in structural or flexing parts; fibre in flex zones; unknown-chemistry polyester TPU for long-life parts; foamed TPU as main cushioning without your own fatigue data; PEBA as outsole; printing foaming grades without ventilation.</p>
+    </div>
+    <p class="small muted">Full notes: <a href="materials-filament-matrix.md">research/materials-filament-matrix.md</a></p>
+  </section>
+
+  <!-- ================= SOLE ================= -->
+  <section class="panel" id="p-sole">
+    <h2>Sole engineering, biomechanics &amp; geometry</h2>
+    <div class="callout"><b>Build a foam control and a single-grade lattice hybrid before investing in multi-material hardware.</b> Customise fit and pressure relief independently of tread and propulsion. Put the printer to work on fit, load distribution and stability first; a second nozzle earns its cost only if a two-grade prototype beats single-grade on mass, comfort or fatigue without bond failures.</div>
+
+    <h3>Prototype geometry windows (mm, unloaded, incl. tread + footbed)</h3>
+    <div class="tw"><table>
+      <tr><th>Use</th><th>Heel stack / drop</th><th>Rocker onset (% length from heel) / tip lift</th><th>Platform, stiffness &amp; traction</th></tr>
+      <tr><td>Walking</td><td>24–30 / 5–8</td><td>65–75% / 8–14</td><td>Moderate heel cushioning, flexible MTP line, 2–4 mm outward flare per side, broad siped rubber</td></tr>
+      <tr><td>Easy road running</td><td>28–36 / 5–10</td><td>60–70% / 12–20</td><td>Progressive heel compression, lively forefoot, 3–6 mm flare, 2.5–4 mm rubber at wear points</td></tr>
+      <tr><td>Trail</td><td>24–32 / 4–8</td><td>65–75% / 10–16</td><td>Contained heel, moderate torsion, optional flexible rock shield, spaced opposing 3–5 mm lugs (deeper in mud)</td></tr>
+      <tr><td>General gym / court</td><td>16–24 / 0–6</td><td>75–85% / 3–8</td><td>Firm low base, 4–8 mm lateral outrigger, upper reinforcement, higher torsional resistance, non-marking herringbone + pivot zone</td></tr>
+    </table></div>
+    <p class="small muted">Heel bevel: start with 4 mm rear rise over the last 20 mm of heel, biased to the measured contact edge. Compare 30° bending force and ±10° torque against a benchmark (ASICS Gel-Cumulus 28 lab sample: 13.7 N, 14.7 N·m) — start within ±20% for road, then tune flex and twist independently.</p>
+
+    <div class="split">
+      <div class="card">
+        <h3>Loads &amp; forces</h3>
+        <ul class="small">
+          <li><b>Peak vertical force:</b> walking 1.1–1.5 BW (speed study 1.2–2.5); running 2–3 BW; sprint average 3.62 BW, stress case 5 BW. 75 kg → 0.81–1.10 kN walk, 1.47–2.21 kN run, 3.68 kN sprint.</li>
+          <li><b>Court landings:</b> 4.2–4.6 BW mean across sex groups — don’t assign all to one foot; cuts add lateral impulse + rotation.</li>
+          <li><b>Trail:</b> at −9° running, impact peaks +54%, braking peaks +73% vs level.</li>
+          <li><b>Walking vs running:</b> walking ~60% stance with double support; running has flight. Walking accumulates more compressions; running changes loading rate and peak.</li>
+          <li><b>Strike:</b> rearfoot strikers load posterolateral heel first; forefoot strikers need earlier metatarsal support. Keep habitual drop/strike initially; abrupt forefoot transition increases Achilles load.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Fit from loaded geometry</h3>
+        <ul class="small">
+          <li>Full loading vs unloaded (40 men): length +1.5%, ball width +4.3%, heel width +4.8%, instep height <b>−9.3%</b>.</li>
+          <li>Scan both feet <b>seated and standing</b>, single-leg load, actual socks, post-exercise. After 10 min walking/running volume +~2–3%.</li>
+          <li>Allow ~10 mm beyond longest toe; 2–4 mm extra internal ball width over loaded width; preserve hallux alignment and fifth-toe splay; fit heel independently.</li>
+          <li>Left/right asymmetry: >4 mm length difference in ~19% UK / 24% Chinese customers → separate lasts, never mirror one foot.</li>
+          <li>Weight budget: 290 g trainer − 95 g upper/liner/laces − 60 g rubber/adhesive = 135 g for the sole core → ~22.5% solid volume in a 500 cm³ envelope at 1.2 g/cm³ including skins/rails.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Foam, lattice &amp; plate selection</h3>
+    <div class="tw"><table>
+      <tr><th>Material</th><th>Density g/cm³</th><th>Resilience / compression set</th><th>Interpretation</th></tr>
+      <tr><td>EVA</td><td>0.13–0.23</td><td>~54% / ~55% at 0.17</td><td>Light, shapeable; cell-wall damage can shift load</td></tr>
+      <tr><td>OBC (olefin block copolymer)</td><td>~0.18</td><td>~59% / ~37%</td><td>Promising EVA alternative/blend; check tear and bonding</td></tr>
+      <tr><td>PEBA</td><td>0.08–0.09</td><td>80% / 33%</td><td>Very light, resilient; ZoomX family</td></tr>
+      <tr><td>Expanded TPU</td><td>0.16–0.20</td><td>60–63% / 42–46%</td><td>Supercritical gas-foamed TPU / Infinergy beads; different structure from FDM foaming</td></tr>
+      <tr><td>TPEE</td><td>0.15 ± 0.03</td><td>72% / 35%</td><td>Verify supplier data; chemistries vary</td></tr>
+      <tr><td>Moulded PU</td><td>0.35–0.45</td><td>45–50% / <10% at RT</td><td>Dense, supportive; ask for humid-ageing data</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="card">
+        <h4>Lattice starting fractions (single 85A first)</h4>
+        <div class="tw"><table>
+          <tr><th>Zone</th><th>Solid volume fraction</th><th>Check</th></tr>
+          <tr><td>Heel centre</td><td>20–28%, 85A</td><td>Progressive compression, no bottoming/lateral buckle</td></tr>
+          <tr><td>Heel rim &amp; midfoot rails</td><td>35–45%, 85A or separate 95A rail</td><td>Containment under asymmetric load, no rigid medial ridge</td></tr>
+          <tr><td>Metatarsal heads</td><td>22–32%, 85A under foam</td><td>Spread pressure, no seam beneath peak</td></tr>
+          <tr><td>Hallux / toe-off</td><td>30–38%, 85A + optional 95A perimeter</td><td>Smooth flex at individual MTP axis, no abrupt stiffness step</td></tr>
+        </table></div>
+        <p class="small muted">Grade transitions over 2 cells. If too few cells fit the forefoot thickness, use foam there. Screen gyroid + diamond at 20/30/40% with ≥2 extrusion widths per critical wall. Measure mass ÷ solid density ÷ envelope volume to verify fraction (e.g. 400 cm³ at 30% of 1.09 = 131 g before skins).</p>
+      </div>
+      <div class="card">
+        <h4>Plates &amp; shanks</h4>
+        <ul class="small">
+          <li>A curved full-length continuous carbon laminate embedded in foam redistributes bending and changes MTP work — plate position matters.</li>
+          <li>A short nylon/TPU shank bridging heel to midfoot resists twist while leaving toe-off flexible.</li>
+          <li>Evidence is mixed: a racing prototype saved ~4% metabolic energy vs two controls, yet cutting the Vaporfly plate didn’t significantly change economy. <b>Skip carbon initially.</b></li>
+          <li>Compare unplated, short shank and curved plate at matched mass. Reject edge pressure, unstable cornering, forced rollover.</li>
+          <li>Chopped-CF TPU cannot reproduce directional continuous fibre.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Wear surface &amp; repairability</h3>
+    <ul class="small">
+      <li>Dense rubber at the actual heel landing patch, metatarsal heads and hallux; blown rubber saves mass but test abrasion first.</li>
+      <li>Compare plain printed TPU on wet tile/asphalt against rubber; keep CF-filled TPU off the ground until grip/abrasion/fatigue are tested.</li>
+      <li>Drainage channels, radiused edges, flush recessed patches bonded to a continuous sacrificial skin. Keep joints away from braking edges and flex lines.</li>
+      <li>Wear budget: 3.5 mm initial, 1 mm reserve → allowable average loss 0.42 mm/100 km; at 0.6 mm/100 km plan replacement before 417 km. (For 3 mm with 1 mm reserve: 0.33 mm/100 km.)</li>
+      <li>Test material-specific primer + adhesive on soaked peel strips; a cobbler can grind back and rebond worn pads without opening the lattice.</li>
+    </ul>
+
+    <h3>Orthotic design loop (for healthy adults)</h3>
+    <div class="tw"><table>
+      <tr><th>Finding</th><th>Design response</th></tr>
+      <tr><td>Flat feet may load medial midfoot and central forefoot more</td><td>Trial broad, low arch contact in 1–2 mm removable increments; move load gradually, re-map</td></tr>
+      <tr><td>Cavus feet concentrate pressure at heel and lateral forefoot</td><td>Conforming insert + local relief</td></tr>
+      <tr><td>Metatarsalgia</td><td>Small study: met pad cut pressure ~680→430 kPa when pad pressure peaked just proximal to the head. Re-map after every move.</td></tr>
+      <tr><td>Plantar fasciitis</td><td>Guidelines support orthoses alongside other care; don’t claim cure</td></tr>
+      <tr><td>Pronation / shin splints</td><td>Only small association — avoid automatic corrective wedges</td></tr>
+      <tr><td>Neuropathy / poor circulation / ulcer history</td><td><b>Specialist assessment only.</b> IWGDF: ≥30% peak pressure reduction vs current footwear or <200 kPa (calibrated 2 cm² sensors) — clinical criterion, never DIY clearance.</td></tr>
+    </table></div>
+    <p class="small muted">Orthotic loop: map in-shoe pressure over ≥20 clean steps/foot at fixed speed + rear/side video. Compare regional peaks, pressure-time integral, contact area, COP path with your usual shoe. Sensors miss shear. Change one feature at a time. Full notes: <a href="sole-engineering.md">research/sole-engineering.md</a> · <a href="orthotics-clinical-design.md">orthotics-clinical-design.md</a></p>
+  </section>
+
+  <!-- ================= SCANNING ================= -->
+  <section class="panel" id="p-scanning">
+    <h2>Foot scanning, measurement &amp; plantar pressure</h2>
+    <div class="callout"><b>What The Athlete’s Foot actually uses (AU):</b> “MyFit 3D” powered by <b>Volumental</b> — a ~5 s 3D scan giving length, width, arch height, instep height, ball and instep girth. <b>No pressure data</b>; gait there is video-based. It is free at ~145 AU/NZ stores. Ask the staff for the <b>left.stl / right.stl + measurement sheet</b> — Volumental documents both, but downloads are on the retailer side. Aetrex Albert scanners (other chains) add a barefoot pressure plate, pronation and arch depth, but raw-mesh export is undocumented.</div>
+
+    <div class="tw"><table>
+      <tr><th>System</th><th>Captures</th><th>Accuracy claim</th><th>Pressure / gait?</th><th>Can you get data?</th></tr>
+      <tr><td><b>Volumental</b> (TAF AU)</td><td>3D scan both feet ~5 s; length, width, arch, instep, ball/instep girth</td><td>Vendor claims conflict: 9/10 scans within 3.2 mm length &amp; 3.5 mm ball width vs calipers; a Fast Company quote says ~1 mm. Texas A&amp;M study: repeatability >0.90, accuracy vs calipers untested.</td><td>No pressure. Sometimes a plate or video added.</td><td>Retailer-side STL download + spreadsheet; ask in store. Custom .bmf format also exists.</td></tr>
+      <tr><td><b>Aetrex Albert 2 Pro / 3DFit</b></td><td>Both feet ~20 s; ~16 metrics incl. length, width, girth, instep, arch height</td><td>“Up to 1 mm” vendor claim; no independent validation found.</td><td>Pressure plate (37 cm² listed) → heat map, pronation degree, arch depth; optional dynamic COP track.</td><td>Retailer dashboard exports foot data; raw-mesh export not documented.</td></tr>
+      <tr><td><b>Materialise Footscan</b> plates / iQube</td><td>Barefoot dynamic pressure plates 0.5–2 m; Pro: 48,384 sensors, 3×3 mm, 500 Hz</td><td>Vendor spec only.</td><td>Yes, barefoot dynamic pressure.</td><td>Software export typical; quote-only price.</td></tr>
+    </table></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Scanning options (commercial → DIY)</h3>
+        <ul class="small">
+          <li><b>In-store Volumental:</b> free/cheap, standing scan, repeatable cross-check. Verify against callipers.</li>
+          <li><b>Phone apps:</b> TrueDepth / LiDAR apps (Polycam, Scandy Pro, Heges, KIRI, Foot ID, Podform3D). <b>iPhone LiDAR is too coarse for last dimensions</b> (~±1 cm on small objects in one study). Good for shape/screening, not precision lasts.</li>
+          <li><b>Structured-light scanners:</b> Revopoint POP 3 Plus ~US$557 / ~A$850; MetroY ~US$1,095 / A$1,400–1,700; Creality CR-Scan, Einstar/Shining3D, Artec, Peel3D. Best DIY accuracy; foot must be still — use a turntable + support.</li>
+          <li><b>Photogrammetry:</b> Meshroom/RealityCapture/Metashape/Luma; needs many sharp photos and a still subject; hair/skin-darkness/shadow under arch are trouble spots.</li>
+          <li><b>Cheap fix for the sole/arch underside:</b> a foam crush box (step in) scanned on a turntable, or a pressure mat.</li>
+          <li><b>Paper/foam imprint + callipers</b> remains a great cross-check for length, width, girths.</li>
+        </ul>
+        <h4>Recommended scan protocol</h4>
+        <ol class="small">
+          <li>Standing, socked, both feet, weight evenly; then single-leg loaded left/right.</li>
+          <li>Repeat seated (arch shape differs): standing vs seated width +1–6%, arch height −15–20% in one casting study.</li>
+          <li>Capture toe splay + a loaded lunge; repeat after 10 min walking/running if possible (+2–3% volume).</li>
+          <li>Calliper check: length, ball width, heel width, ball girth, instep girth, arch height; record left/right separately.</li>
+          <li>Repeat scan 2–3×; accept only if length/width agree within ±2 mm (suggested tolerance).</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Pressure &amp; force measurement</h3>
+        <div class="tw"><table>
+          <tr><th>Tier</th><th>Options</th><th>Use</th></tr>
+          <tr><td>Clinical / commercial</td><td>Pedar, Tekscan F-Scan/MAT, RSscan Footscan, Medilogic, emed; force plates (Bertec/AMTI/Kistler); clinic session ~A$100–250</td><td>Quote-only; gold standard for in-shoe pressure &amp; COP</td></tr>
+          <tr><td>Insole sensors</td><td>Moticon OpenGo (€1,495/pair + licences), loadsol, Stryd (running power)</td><td>Real-world in-shoe measurement; expensive</td></tr>
+          <tr><td>DIY relative</td><td>Velostat/LINQSTAT piezo-resistive mats or FSR insoles (~A$50–150 parts); Wii Balance Board; load-cell plate + Arduino/RPi</td><td>Relative comparisons only: one design reported 25.8% hysteresis, 6% drift. Fine for weight distribution/COP in stance, not running impact peaks.</td></tr>
+          <tr><td>Video / wearables</td><td>Slow-mo phone video (OnForm, Coach’s Eye), Garmin Running Dynamics, Stryd</td><td>Cadence, contact time, strike pattern, asymmetry</td></tr>
+        </table></div>
+        <p class="small muted">Barefoot plate data and in-shoe data are <b>not interchangeable</b> — use in-shoe data for running design. Strike pattern changes more pressure variables (15/18) than shoe condition (7/18) — record it before zoning.</p>
+        <h4>Reference numbers</h4>
+        <ul class="small">
+          <li>Recreational runners at 2.78 m/s: forefoot peak pressure ~313 ± 69 kPa (neutral orthosis), ~281 ± 80 kPa (forefoot cushioning).</li>
+          <li>Wear study (33 runners): midfoot mean peak pressure 387 → 450 → 590 kPa at 0/350/700 km. <b>Built-in wear protocol: map at 0, 300, 600 km.</b></li>
+          <li>Shape + pressure in custom insoles: ~30% peak pressure reduction &amp; lower ulcer recurrence vs shape-only (small samples). Flatfoot printed insoles lowered metatarsal pressure but raised midfoot — check load displacement.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Measurements → design decisions</h3>
+    <div class="tw"><table>
+      <tr><th>Measurement</th><th>Design decision</th></tr>
+      <tr><td>Length, ball width, girths, heel width</td><td>Last dimensions, upper volume, sizing</td></tr>
+      <tr><td>Standing 3D scan (sole surface)</td><td>Contoured footbed, arch support geometry</td></tr>
+      <tr><td>Arch index / arch height</td><td>Midfoot support stiffness and height (lift ≤3–4 mm first build)</td></tr>
+      <tr><td>Peak pressure regions (heel, MTH 1–5, hallux)</td><td>Softer/thicker TPU or foamed zones under peaks</td></tr>
+      <tr><td>Centre-of-pressure path</td><td>Stiffness transitions: lateral heel strike → medial forefoot push-off</td></tr>
+      <tr><td>Foot-strike pattern</td><td>Cushion thickness, rocker onset, toe spring</td></tr>
+      <tr><td>Left/right asymmetry</td><td>Two different lasts and soles</td></tr>
+      <tr><td>Cadence &amp; contact time</td><td>Foam response, midsole mass</td></tr>
+    </table></div>
+
+    <h3>Fit clearances &amp; sizing</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>Internal clearances after lining (from standing, socked foot)</h4>
+        <div class="tw"><table>
+          <tr><th>Use</th><th>Extra length</th><th>Extra width</th><th>Reject if</th></tr>
+          <tr><td>Walk / stand</td><td>9–12 mm</td><td>1–3 mm</td><td>Heel lifts, toes touch roof, seams rub late in shift</td></tr>
+          <tr><td>Run / long / descent</td><td>12–15 / 13–16 / 14–18 mm</td><td>2–4 mm</td><td>Toe impact downhill, forefoot slides, hotspots</td></tr>
+          <tr><td>Court / gym</td><td>8–12 mm</td><td>0–2 mm</td><td>Sidewall spills on cut, little toe pinches</td></tr>
+          <tr><td>Cycling</td><td>6–10 mm</td><td>1–3 mm</td><td>Toes curl, numbness, heel rises under power</td></tr>
+        </table></div>
+        <p class="small muted">A 270×102 mm socked foot → ~283×105 mm internally for running. With a barefoot scan add ~1 mm compressed sock per side — never twice. Refit with actual socks/insoles/closure.</p>
+      </div>
+      <div class="card">
+        <h4>Nominal sizing crosswalk</h4>
+        <div class="tw"><table>
+          <tr><th>US M</th><th>US W</th><th>UK</th><th>EU</th><th>CM</th><th>Mondopoint (mm)</th></tr>
+          <tr><td>6</td><td>7.5</td><td>5</td><td>39</td><td>24.5</td><td>245</td></tr>
+          <tr><td>8</td><td>9.5</td><td>7</td><td>41.5</td><td>26</td><td>260</td></tr>
+          <tr><td>9</td><td>10.5</td><td>8</td><td>42.5</td><td>27</td><td>270</td></tr>
+          <tr><td>10</td><td>11.5</td><td>9</td><td>44</td><td>28</td><td>280</td></tr>
+          <tr><td>12</td><td>13.5</td><td>11</td><td>46.5</td><td>29.5</td><td>295</td></tr>
+        </table></div>
+        <p class="small muted">Nominal only — brand labels, internal length and measured foot length differ. Mondopoint = intended foot length in mm, optionally width.</p>
+      </div>
+    </div>
+    <p class="small muted">Minimum viable stack: in-store Volumental scan (free) + phone/structured-light scan + callipers + paper/foam imprint + clinic pressure session; add Moticon at A$10k tier. Full notes: <a href="04-scanning-measurement.md">research/04-scanning-measurement.md</a></p>
+  </section>
+
+  <!-- ================= SOFTWARE ================= -->
+  <section class="panel" id="p-software">
+    <h2>CAD, lattice design &amp; FEA / force simulation</h2>
+    <div class="callout bad"><b>There is no affordable end-to-end tool</b> for scan + pressure map → custom last → graded multi-material lattice sole → validated FEA. Footwear CAD (Shoemaster, Icad3D+, Romans CAD) is factory-oriented and quote-only; nTop fits best but is roughly ≥US$1.5k/seat/yr (quote-only, ⚠); free editions of Fusion/SOLIDWORKS/Abaqus/Ansys/nTop are non-commercial or too small. <b>Plan to own a thin Python pipeline.</b></div>
+
+    <div class="svgbox">
+      <svg viewBox="0 0 900 120" width="900" height="120" role="img" aria-label="Software pipeline">
+        <g font-size="11.5" fill="var(--foreground)" text-anchor="middle">
+          <rect x="4" y="28" width="112" height="52" rx="8" fill="var(--secondary)" stroke="var(--border)"/><text x="60" y="50">Scan cleanup</text><text x="60" y="66" fill="var(--muted-foreground)">CloudCompare</text>
+          <rect x="132" y="28" width="112" height="52" rx="8" fill="var(--secondary)" stroke="var(--border)"/><text x="188" y="50">Last + zones</text><text x="188" y="66" fill="var(--muted-foreground)">Blender 5.x</text>
+          <rect x="260" y="28" width="112" height="52" rx="8" fill="var(--secondary)" stroke="var(--border)"/><text x="316" y="50">Density field</text><text x="316" y="66" fill="var(--muted-foreground)">pressure → field</text>
+          <rect x="388" y="28" width="112" height="52" rx="8" fill="var(--secondary)" stroke="var(--border)"/><text x="444" y="50">Lattice / SDF</text><text x="444" y="66" fill="var(--muted-foreground)">Python + TPMS</text>
+          <rect x="516" y="28" width="112" height="52" rx="8" fill="var(--secondary)" stroke="var(--border)"/><text x="572" y="50">FEA loop</text><text x="572" y="66" fill="var(--muted-foreground)">PrePoMax/CalculiX</text>
+          <rect x="644" y="28" width="112" height="52" rx="8" fill="var(--secondary)" stroke="var(--border)"/><text x="700" y="50">Multi-part 3MF</text><text x="700" y="66" fill="var(--muted-foreground)">Orca/Bambu Studio</text>
+          <rect x="772" y="28" width="124" height="52" rx="8" fill="var(--secondary)" stroke="var(--border)"/><text x="834" y="50">Coupons &amp; wear</text><text x="834" y="66" fill="var(--muted-foreground)">validate → iterate</text>
+          <path d="M112 54 H132 M244 54 H260 M372 54 H388 M500 54 H516 M628 54 H644 M756 54 H772" stroke="var(--primary)" stroke-width="2"/>
+          <path d="M834 80 V102 H188 V82" fill="none" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text x="500" y="114" fill="var(--muted-foreground)">feedback: measured coupon curves recalibrate the FEA material model (3–5 iterations)</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Recommended free, scriptable stack</h3>
+        <div class="tw"><table>
+          <tr><th>Stage</th><th>Tool</th><th>Notes</th></tr>
+          <tr><td>Scan clean/align</td><td>CloudCompare + PyMeshLab</td><td>Registration, mesh-to-mesh distance, hole fill, decimation</td></tr>
+          <tr><td>Last &amp; zone bodies</td><td>Blender 5.x + Python</td><td>5.0 (Nov 2025) added volume/SDF grid nodes — credible free lattice/offset host; shrinkwrap, remesh, geometry nodes</td></tr>
+          <tr><td>Lattice generation</td><td>Python implicit/SDF (numpy + scikit-image marching cubes); Grasshopper/Crystallon, MSLattice for exploration</td><td>Grade <b>wall thickness</b>, not cell size; walls at whole multiples of line width; fillet skin junctions</td></tr>
+          <tr><td>FEA</td><td>PrePoMax 2.4 / CalculiX (free, Windows); FEBio for hyperelastic biomechanics</td><td>Hyperfoam/hyperelastic cards fitted to printed coupons; rigid scanned-foot indenter</td></tr>
+          <tr><td>Slicing/export</td><td>OrcaSlicer or Bambu Studio; multi-part 3MF with per-body filament + modifiers</td><td>Per-zone gyroid/TPMS-D infill density; beam interlocks where supported</td></tr>
+          <tr><td>Commercial step-up</td><td>nTop (fields, TPMS, homogenisation, 3MF); Rhino 8 + Grasshopper (~US$995)</td><td>nTop quote-only, academic licences non-commercial; Fusion Personal free but export/term limits</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Phased plan</h3>
+        <ol class="small">
+          <li><b>Weeks 1–4 — slicer-native zones.</b> 4–6 solid zone bodies per sole (outsole, heel unit, forefoot, medial post, plate), each with its own filament + gyroid/TPMS-D density. Build the <b>coupon matrix</b> (e.g. 3 filaments × 4 densities × 2 patterns, 40×40×20 mm) and measure compression, hysteresis, Mullins drift. <b>This dataset is the project’s most valuable asset.</b></li>
+          <li><b>Phase 2 — explicit graded TPMS lattices</b> driven by the pressure→density field. Convert pressure peaks → softer/thicker zones, COP path → stiffness transitions. No published study validates a direct kPa→density conversion — treat as a starting field and iterate against coupons.</li>
+          <li><b>Phase 3 — homogenised FEA loop.</b> Fit equivalent hyperfoam material per density bin from your coupons; simulate whole sole with walking heel-strike and forefoot push-off loads; accept when deflection/pressure spread hit targets and a 3×3×3-cell full-resolution sub-model keeps peak strain below your measured fatigue-safe limit.</li>
+        </ol>
+        <h4>Why homogenise</h4>
+        <p class="small">A full gyroid midsole mesh runs to tens of millions of elements — impractical on a desktop. Homogenise cells into an equivalent continuum, run the whole-sole model, then sub-model one small patch at full resolution. Avoid full-resolution whole-sole lattice FEA; avoid classic compliance topology optimisation (it maximises stiffness — wrong goal for cushioning); avoid Lightning infill; avoid struts thinner than 2 line widths; never trust datasheet TPU constants over your printed coupons.</p>
+      </div>
+    </div>
+
+    <h3>FEA findings worth knowing</h3>
+    <div class="grid">
+      <div class="card"><p class="small"><b>Foot angle at strike</b> affected predicted plantar pressure more than soft-tissue properties did; <b>contact area</b> correlated with comfort in every foot region tested — stiffening the arch/midfoot can matter as much as softening peaks.</p></div>
+      <div class="card"><p class="small"><b>5 FFF TPU 95A topologies</b> achieved &lt;4% peak-force and &lt;6% specific-energy-absorption error vs compression experiments.</p></div>
+      <div class="card"><p class="small"><b>TPU auxetic midsole</b> cut peak pressure 16–55% in one study but took ~50 h to print. <b>Optimised compliant TPU mechanism</b> returned 47% more energy at similar deformation than a Vaporfly Next% 2 in mechanical testing (not a running trial).</p></div>
+      <div class="card"><p class="small"><b>Printed shear design</b> (20 runners): smoother motion, no running-economy gain. <b>Printed orthosis coupons</b>: 9.49% deformation after 1 million cycles.</p></div>
+    </div>
+    <p class="small muted">6 days/iteration for CAD stages is normal early on; 600 km ≈ 250–450k cycles → 35–60 h per coupon at 2 Hz. Full notes: <a href="05-software-cad-simulation.md">research/05-software-cad-simulation.md</a></p>
+  </section>
+
+  <!-- ================= UPPERS ================= -->
+  <section class="panel" id="p-uppers">
+    <h2>Uppers — materials, knitting &amp; construction</h2>
+    <div class="callout good"><b>Recommended primary route:</b> cut-and-bond/sew hybrid upper — engineered or warp-knit spacer-mesh body + TPU hot-melt film/welded overlays in high-wear zones + stretch/bootie lining, strobel-lasted onto the printed TPU cupsole (stitch holes or stitched-in strobel board + PU cement). Sourceable in small quantities, patternable from the scanned last, repairable.</div>
+
+    <h3>Knitting machines — what’s real (Dec 2026)</h3>
+    <div class="tw"><table>
+      <tr><th>Machine</th><th>Status / price</th><th>Capability</th><th>Verdict for shoes</th></tr>
+      <tr><td>Industrial: Shima Seiki SWG-X/XR WHOLEGARMENT, Stoll ADF, Santoni/Lonati X Machine</td><td>Quote-only; used 2017 Shima SWG041n2 listed €35,500; Santoni 5–7 min/upper</td><td>Seamless whole-garment, multi-zone stretch/support, integrated eyelets; needs specialist CAD + programmer</td><td>Not for a home lab; outsource small runs if needed</td></tr>
+      <tr><td><b>Kniterate</b></td><td>Site shows <b>“$25,999”</b> (currency unstated), ex shipping/duty; was US$7,499 in Kickstarter era. Banner says Shipping Now; product page says request a quote</td><td>7 gauge (3.63 mm pitch), 252 needles/bed, 6 yarn carriers, no sinkers, Nm6–7 yarn; limited tubular shaping; floats ≤6–7 stitches; ~29–36″ width</td><td><span class="pill p-mid">Panels only</span> Collar/tongue/lining/panels yes; a shaped supportive shoe upper is a stretch. Price ~3.5× original — not justified</td></tr>
+      <tr><td><b>Brother KH-930/940/950i/965i + AYAB</b></td><td>Asking ~US$1,200–1,900 (KH-940 reconditioned ~US$1,877; KH-965i US$1,850; KH-970 parts $645). AYAB 1.0 supports 900/910/930/940/950/965 (not 970); shield v1.4 + Arduino Uno R3</td><td>200-needle image width, 2-colour single-bed + double-bed jacquard; 4.5 mm gauge</td><td><span class="pill p-mid">Panels</span> Cheap knitting experiment: panels, liners, stretch gussets. Img2Track for KH-970. Too coarse for dense Flyknit-like uppers</td></tr>
+      <tr><td>Silver Reed SK280 / SK840</td><td>~£950–1,350; ~US$1,425 + shipping; still produced</td><td>Standard gauge, punchcard/mylar</td><td>Similar to Brother; check support</td></tr>
+      <tr><td>Vintage circular sock machines (Erlbacher etc.)</td><td>Parts listed (ribber dial ~US$230); machine prices not found</td><td>Hand-cranked tubes only</td><td>Plausible sock/bootie liner; high effort</td></tr>
+      <tr><td>OpenKnit / Knitic</td><td>Open-source/DIY</td><td>Research</td><td>Curiosity, not production</td></tr>
+    </table></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Upper materials (small-quantity sourcing)</h3>
+        <div class="tw"><table>
+          <tr><th>Material</th><th>Pros / cons</th><th>Price signal</th></tr>
+          <tr><td>Warp-knit spacer / 3D air mesh</td><td>Breathable, cushioned, cuts cleanly, bonds well; cheap grades pill; bond film can clog pores</td><td>Bulk US$1–3/m; retail ~£10/m or ~US$24/m</td></tr>
+          <tr><td>Engineered mesh / mono-mesh</td><td>Zoned openings, light, ubiquitous; protect toe/eyestay with film/overlay</td><td>eBay/AliExpress small cuts; ask for ISO 12947-2 reports</td></tr>
+          <tr><td>Flat-knit (Flyknit-style)</td><td>Zoned stretch/support, one-piece, low waste; stretches over time, needs structure</td><td>Industrial machines only</td></tr>
+          <tr><td>Circular-knit sock/tubular</td><td>Fast seamless bootie; industrial</td><td>Outsource</td></tr>
+          <tr><td>Woven ripstop / Cordura</td><td>Excellent abrasion/tear; stiff, hot, no stretch</td><td>eBay AU Cordura 1000D ~A$22.50; Spotlight ripstop</td></tr>
+          <tr><td>Dyneema / UHMWPE</td><td>Very high strength, near-zero stretch; expensive, hard to bond, cold-creeps — use as lace cage/reinforcement strip only</td><td>~US$21–28/half-yard</td></tr>
+          <tr><td>TPU-coated fabric / TPU film</td><td>Welds/bonds without sewing, abrasion shield; reduces breathability</td><td>Hot-melt film 0.05–0.15 mm: ~US$1–3.80/yd (roll MOQ), ~CN¥11–15/m²</td></tr>
+          <tr><td>Foams (collar/tongue/lining)</td><td>5 mm foam-backed mesh, 15 mm collar foam, Plastazote</td><td>Shoemakers Academy; OPC Health AU</td></tr>
+        </table></div>
+        <p class="small muted">Yarns: fusible/low-melt yarns bond structure when steamed/pressed (&lt;140°C); TPU-sheath/polyester-core; polyester/nylon multifilament + elastane. Brooks designs uppers for 300–500 miles (480–800 km); the <b>toe-box crease/big-toe zone fails first</b> — reinforce it.</p>
+      </div>
+      <div class="card">
+        <h3>Hybrid upper options ranked</h3>
+        <ol class="small">
+          <li><b>Engineered/spacer mesh + TPU film overlays/cage + strobel board</b>, pinned/stitched to printed sole + PU cement. Risk: pattern/lasting skill, pore blocking, seam durability.</li>
+          <li><b>Knit bootie</b> (KH-940+AYAB or purchased sock) <b>+ printed/bonded TPU cage + printed heel counter</b>. Great step-in fit; risk: knit coarseness, stretch creep, joint.</li>
+          <li><b>Woven/Cordura upper</b> — max toughness, heavy/hot/stiff; boot/trail.</li>
+          <li><b>Outsourced knit upper</b> — best fit/aesthetic; cost/MOQ unknown.</li>
+          <li><b>Direct printed upper</b> — see Printed uppers tab; hybrid overlays yes, whole upper unproven.</li>
+        </ol>
+        <h4>Pattern &amp; cut</h4>
+        <ul class="small">
+          <li>Print custom last → <b>last taping</b> (masking tape, mark lines, peel/flatten) or CAD UV-flatten; compensate for mesh stretch with negative ease; test on a dummy last.</li>
+          <li>Cut: laser (ventilation for nylon fumes; sealed edges a feature), CNC drag knife, rotary cutter, pinking shears; hot-knife for mesh.</li>
+          <li>Sew: industrial flatbed/post-bed machine, bonded nylon/poly thread #69–#138; domestic machines struggle past 4–5 mm stacks; reinforce mesh seams with tape.</li>
+          <li>No-sew: TPU hot-melt film between layers pressed ~140°C / 50–60 kg/cm² (patent), then TPU overlays welded + trimmed. Failures: pore blocking, delamination at flex.</li>
+          <li><b>Hot-press</b> (clamshell ≥300×380 mm, 0–200°C, adjustable pressure) is the single most useful upper-bonding investment; a clothes iron won’t give production bonds.</li>
+        </ul>
+        <h4>Joining upper to sole — mechanical + chemical</h4>
+        <ul class="small">
+          <li>Printed cupsole: 8–15 mm upturned rim (deeper heel), stitch channel with 3–4 mm pilot holes 5–6 mm pitch, recessed footbed shelf; strobel upper drops in, cemented + side-stitched with waxed polyester thread.</li>
+          <li>Prep: abrade P80–P120, IPA wipe, primer (Renia Rehagol), polychloroprene contact cement (Renia Colle de Cologne/Barge) 2 coats both sides, open 5–30 min, heat-activate ~60–80°C, press hard (vacuum bag/bladder press ≥30–60 s), cure 24–72 h. PU-based shoe cements alternative; Renia doesn’t list TPU by name — test.</li>
+          <li>Printed sole with perimeter holes + cord/thread is an Instructables-tested approach; patents cover reinforced holes and printed TPU adhesive layers.</li>
+          <li>Test: 25 mm peel strips, EN ISO 20344 §5.2; target ≥4 N/mm (~100 N on 25 mm) [commonly quoted safety-footwear minimum, paywalled], cohesive failure preferred; re-test after 48 h soak + 1,000 flex cycles.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Learning: Shoemakers Academy (~$99 starter), shoemakingcoursesonline.com (sneakers €357), RMIT Cert IV Custom-Made Footwear (Melbourne), Leffler AU supplies, OPC Health foams. Hackaday’s homebrew running shoe failed mainly at the heel (no stable heel counter). Full notes: <a href="02-uppers-textiles-knitting.md">research/02-uppers-textiles-knitting.md</a></p>
+  </section>
+
+  <!-- ================= PRINTED UPPERS ================= -->
+  <section class="panel" id="p-printed">
+    <h2>Directly 3D-printed uppers &amp; non-planar printing</h2>
+    <div class="callout"><b>Verdict:</b> the industry prints <b>midsoles</b> and keeps knit/mesh uppers. Fully printed TPU shoes exist (Zellerfeld, PollyFab) but have no independent 600 km evidence. For a skilled maker in 2026 the best path is <b>hybrid</b>: flat textile panels with TPU overlays/cages printed directly onto tensioned mesh (peel ~29–32 N/cm on nylon knit), then formed/lasted. Save non-planar/5-axis effort for sole top surfaces and orthotic shells — it is not yet a practical way to wrap a last in TPU.</div>
+
+    <h3>State of the art</h3>
+    <div class="tw"><table>
+      <tr><th>Player</th><th>What is printed</th><th>Status / lessons</th></tr>
+      <tr><td><b>Zellerfeld</b> (Hamburg + Austin)</td><td>Whole shoe: zellerFOAM TPU + ZellerMESH textile-like weave; one-volume lattice, no stitching/glue</td><td>Marketplace prices ~US$159–250 (Nike Air Max 1000.3 US$179; HUGO loafer €229; designer models up to ~$350). 200+ printers Hamburg + hundreds US; 3–4 week delivery. June 2026 Volumental scan partnership; ZellerFIT profiles Aug 2026. Trustpilot ~4.5/5 (~350 reviews) but cracking/toe-crease split reports; no independent long-term test; “at least two years of wear” claim (2024). Lifestyle, not proven running mileage.</td></tr>
+      <tr><td>Nike Flyprint (2018)</td><td>TPU filament printed textile-like upper (Vaporfly Elite)</td><td>Elite one-off; not a product line. Nike Air Max 1000 uses Zellerfeld, not Flyprint.</td></tr>
+      <tr><td>adidas 4D / 4DFWD</td><td>Midsole only (Carbon DLS EPU lattice), Primeknit upper</td><td>1M+ midsoles; 15% less braking force, 23% more cushioning claims; one-year reviewer: midsole intact, upper tearing (anecdote).</td></tr>
+      <tr><td>Brooks 3DNA, New Balance, Under Armour Architech, Kiprun KIPNEXT 3D</td><td>Midsole only (HP MJF / Formlabs / SLS lattices)</td><td>Small runs; Kiprun ~US$250 China-only. Performance benchmark remains PEBA foam + carbon plate + knit upper at US$250–330.</td></tr>
+      <tr><td>PollyFab</td><td>Whole-shoe FDM lattice sneakers</td><td>US$80–200; vendor says rotate two pairs; colour loss at friction points expected; open construction poor for dirt/sand/rain; long-term durability “open question”.</td></tr>
+      <tr><td>Hilos, Vivobarefoot, HEZO</td><td>Printed TPU platform + traditional upper (Hilos B2B); sandals/hybrids (Vivobarefoot); modular replaceable tread/liner/shell (HEZO)</td><td>HEZO is the best template for repairability + 60-day fit guarantee (50% refund).</td></tr>
+    </table></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Hobby FDM TPU whole upper — what happens</h3>
+        <ul class="small">
+          <li>MakerWorld/Printables models use TPU 85A/90A with <b>no perimeter walls, gyroid infill only</b>, exposed lattice; 95A only for heavier users/tests.</li>
+          <li>Snapmaker U1 benchmark: TPU + PLA shoe = <b>41 h 21 min, 704 g</b>; Creality-style guides: TPU 15–30 mm/s, dry 70°C/10 h; Bambu H2D 85A/90A right nozzle manual only.</li>
+          <li>All3DP’s Feb 2026 office shoe: printed upper not as soft as filament feels; early layers separated. Zellerfeld reviewer: split toe crease.</li>
+          <li>Why 600 km is hard: layer lines/anisotropy at the toe crease, ~400k+ flexes, rougher skin/abrasion, open lattice traps grit/water, single stiffness per zone makes heel lock/instep stretch hard to tune.</li>
+        </ul>
+        <h3>TPU printed onto textiles — the realistic hybrid</h3>
+        <ul class="small">
+          <li>TPU bonds better than PLA/PETG on textiles; synthetics (nylon, PET) better than natural; nonwovens &gt; woven/knit in one study; surface roughness/porosity matter more than fibre type.</li>
+          <li>Peel strength: TPU on 80% nylon/20% elastane knit <b>2.92 N/mm (~29 N/cm)</b>; TPE 2.84 N/mm; PolyU 3.24 N/mm at 260°C (snippet). </li>
+          <li>Process levers: nozzle-to-fabric gap matters more than bed temp; thinner fabric bonds better; one wash can raise adhesion; heat/ironing helps. Hold fabric taut + flat with temporary adhesive backing; pre-stretch to wear stretch.</li>
+          <li>Design compatible geometry: ribs/honeycomb with gaps, not continuous sheets; print on flat panels (3-axis) then pull over the last; use for eyestays, heel counter skins, toe caps, lace loops.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Non-planar &amp; multi-axis printing status</h3>
+        <div class="tw"><table>
+          <tr><th>Tool</th><th>What it does</th><th>Maturity</th></tr>
+          <tr><td><b>PancakeSlicer</b> (Nov 2026)</td><td>Self-hostable OrcaSlicer-based; 4 non-planar modes; smooth curved top surfaces; falls back to planar where head would collide; demo on Bambu A1 mini (shroud removed)</td><td>Working software; top surfaces/overlays only; no TPU claim</td></tr>
+          <tr><td><b>CurviSlicer</b> (INRIA/NYU 2019; open 2020), QuickCurve, mixed planar/non-planar slicer papers</td><td>Slightly curved layers on 3-axis hardware</td><td>Research code</td></tr>
+          <tr><td>Slic3r non-planar branch; Bambu/Orca</td><td>Old fork; no native non-planar in Bambu/Orca</td><td>Dated / not available</td></tr>
+          <tr><td><b>Open5x</b> (Imperial)</td><td>2 rotary axes replacing bed of a Prusa i3; Duet/RepRapFirmware; conformal slicing via Rhino Grasshopper (not fully open); adapted to Voron/E3D toolchanger; homing issues reported</td><td>Build project; nothing published on TPU</td></tr>
+          <tr><td><b>TOP.E R1</b></td><td>Tilting bed (~17–30° conflicting), 350×340×320, US$1,699 MSRP / US$999 early bird; “three-axis with two partial axes”; shipping unclear</td><td>Cannot wrap a last</td></tr>
+          <tr><td>Unlayered3D and similar</td><td>Rotating plate + tilting toolhead, Orca-based; US$999 target; pre-product (Nov 2026)</td><td>Unverified</td></tr>
+        </table></div>
+        <p class="small muted"><b>Why planar hurts curved surfaces:</b> stair-stepping on sole top/orthotic shells, anisotropy across layers (weak axis), elastomer fatigue opening interlayer bounds. <b>Use non-planar on 3-axis where it works:</b> sole top surfaces, orthotic shells, smooth heel cups. <b>Skip 5-axis for uppers</b> in 2026.</p>
+        <h4>Experiment ladder if you still want printed uppers</h4>
+        <ol class="small">
+          <li>Print 5 flat mesh panels with TPU overlays at varied nozzle gaps; peel test dry + wet + after flex (target ≥20 N/cm).</li>
+          <li>Print a TPU lattice cage flat; pull over a PLA last; check fit, heel hold, toe-box stretch.</li>
+          <li>Print-on-textile eyestay + heel counter on the actual upper pattern; 100 km wear.</li>
+          <li>Try non-planar top-surface smoothing on the sole/orthotic first; only then consider a multi-axis conformal rig.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="small muted">Full notes: <a href="03-printed-uppers-nonplanar.md">research/03-printed-uppers-nonplanar.md</a></p>
+  </section>
+
+  <!-- ================= DURABILITY ================= -->
+  <section class="panel" id="p-durability">
+    <h2>Durability engineering &amp; the 600 km validation</h2>
+    <div class="callout warn"><b>No controlled public evidence shows a fully printed or hybrid FDM shoe retaining cushioning, grip and structure for 600 km.</b> Published EVA durability data conflicts; printed-TPU honeycombs lost ~30% rigidity and ~50% absorbed energy by 100k cycles in one study; one FDM TPU midsole paper flags cushioning loss after ~45 km. Your own coupon testing + wear trial is the only credible path.</div>
+
+    <div class="grid2">
+      <div class="card calc">
+        <h3>600 km exposure calculator</h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:0 12px">
+          <div><label>Distance (km)</label><input id="c_dist" type="number" value="600" step="10"></div>
+          <div><label>Step length (m)</label><input id="c_step" type="number" value="0.75" step="0.05"></div>
+          <div><label>Cadence (steps/min, both feet)</label><input id="c_cad" type="number" value="110" step="5"></div>
+          <div><label>Body mass (kg)</label><input id="c_mass" type="number" value="75" step="1"></div>
+        </div>
+        <div class="out">
+          <div><span>Pairs of steps / shoe</span><b id="o_cycles">—</b></div>
+          <div><span>Total steps (both feet)</span><b id="o_steps">—</b></div>
+          <div><span>Moving hours</span><b id="o_hours">—</b></div>
+          <div><span>Bench target (+20%)</span><b id="o_bench">—</b></div>
+          <div><span>Fatigue test @ 2 Hz</span><b id="o_testh">—</b></div>
+          <div><span>Walk load (kN, 1.2 BW)</span><b id="o_walk">—</b></div>
+          <div><span>Run load (kN, 2.5 BW)</span><b id="o_run">—</b></div>
+        </div>
+        <p class="small muted" style="margin-top:8px">Contacts per shoe = distance ÷ (2 × step length). Bench screen to 1.2× planned contacts (≈360k run / 468k walk). At 2 Hz, 400k cycles ≈ 55.6 active hours.</p>
+        <div class="btns" style="margin-top:4px">
+          <button onclick="presetCalc(0.75,110)">Walk (0.75 m, 110)</button>
+          <button onclick="presetCalc(1.2,180)">Run (1.2 m, 180)</button>
+          <button onclick="presetCalc(1.0,170)">Run short (1.0 m, 170)</button>
+          <button onclick="presetCalc(0.77,110)">Walk (0.77 m, 110)</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>What wears out and when</h3>
+        <div class="tw"><table>
+          <tr><th>Distance</th><th>Conventional evidence / checks</th><th>Printed / hybrid checks</th></tr>
+          <tr><td>0–300 km</td><td>Establish break-in; one of three models changed tibial acceleration by 50 km. Sockliner flattening, heel rub, toe mesh, early glue lift.</td><td>Incomplete welds, seam splits, buckled cells, loose pads, hard edges at material transitions.</td></tr>
+          <tr><td>450–500 km</td><td>15 rearfoot runners: 16–33% heel cushioning loss estimated by 480 km (runners still couldn’t detect it at 640 km).</td><td>Compare deflection/rebound by zone; broken infill, squeaks, heel lean, polished lugs, forefoot cracks, adhesive separation.</td></tr>
+          <tr><td>600–800 km</td><td>New Balance 738 largely preserved pressure pattern at 700 km except midfoot; check outsole drainage, heel lining, eyelets, toe bond.</td><td>Require retained cushioning, grip, attachment. Inspect pad corners, wear-through into lattice, trapped grit, fatigue at stiff inserts.</td></tr>
+          <tr><td>1,000 km</td><td>Small study: changes generally &lt;10% vs controls; doesn’t establish tread safety.</td><td>Optional extension only after passing 600; recheck hydrolysis, repaired joints, liner; section a retired shoe.</td></tr>
+        </table></div>
+        <p class="small muted">Brooks quotes 300–500 miles (483–805 km). Wear budget: 3–4 mm replaceable rubber at lateral heel and push-off; 3 mm incl. 1 mm reserve → 0.33 mm/100 km; 0.5 mm/100 km suggests service ~400 km if linear. Occupational tread wear 6.7 mm³/km (range 1.7–20) → 1–12 cm³/shoe at 600 km.</p>
+      </div>
+    </div>
+
+    <h3>Tests to use (priority order) &amp; DIY equivalents</h3>
+    <div class="tw"><table>
+      <tr><th>Priority</th><th>Standard methods</th><th>What it tells you</th><th>DIY / workshop variant</th></tr>
+      <tr><td>1 · Cushioning</td><td><b>ASTM F1976-24</b> (replaced F1614): 8.5 kg falling mass, 30–70 mm drop, ~5 J; record force–time, peak, deformation at heel + forefoot</td><td>Impact attenuation before/after cycling</td><td>Ball rebound: 16 mm steel ball from 500 mm, film 240 fps side-on; rebound % = 100 × bounce/500 (e.g. 200 mm → 40%, restitution 0.63). Low-energy, comparative only.</td></tr>
+      <tr><td>1 · Wet grip</td><td>ASTM F2913-24, ISO 13287, SATRA TM144</td><td>Dynamic friction new/worn/re-soled on declared surfaces/contaminants</td><td>Weighted shoe pulled horizontally at steady speed on dry then wet tile/concrete; horizontal ÷ normal force; fixed load/speed/direction/water film.</td></tr>
+      <tr><td>1 · Flex &amp; bond</td><td>ISO 24266 / SATRA TM92 whole shoe; ISO 17708 upper/sole bond; SATRA TM60/161/TM133; ISO 17707 (2 mm notch, 30,000 Bennewart bends); ASTM D1052 Ross flex</td><td>First crack, bond opening, peel N/mm, failure plane</td><td>25 mm bonded peel strips at 90°, 100 mm/min, steady force/width; EN ISO 20344 §5.2; wet-aged duplicates. Notched strips around mandrel through 90°, photo every 5k bends. Hinge a lasted shoe at its real crease angle (~30°).</td></tr>
+      <tr><td>1 · Abrasion</td><td>ISO 4649:2024 rotating drum (DIN), ISO 20871 / SATRA TM174 outsoles; Taber ASTM D4060 for coatings</td><td>Volume loss (mm³) — compare candidates and rubber</td><td>Guarded drum/linear sled over fresh P80, 10 N, 0.1 m/s, 40 m travel, alternate with reference rubber; brush/dry/weigh 0.001 g; mm³ = 1000 × g / density.</td></tr>
+      <tr><td>2 · Packing / set</td><td>ASTM D575 compression, D395 rubber set, ISO 1856 cellular set, ISO 8307 foam ball rebound, ASTM D2632 vertical rebound</td><td>Static set, cyclic softening, damping, local resilience</td><td>Clamp coupon to 75% original thickness 22 h at RT (also 50°C); measure at 30 min &amp; 24 h; set = (orig−recovered)/(orig−spacer). Parallel platens + inline load cell; precondition 10 cycles; record loading/unloading work ratio.</td></tr>
+      <tr><td>2 · Upper / lining</td><td>SATRA TM31 Martindale, ISO 17704 abrasion, 17694 flex, 17696 tear</td><td>Heel lining, toe mesh, seams, eyelets, wet/dry</td><td>Martindale fabric test only — doesn’t capture toe-crease or bond failure; pair with flexed peel tests.</td></tr>
+      <tr><td>3 · Material selection</td><td>ASTM D638, D695, ISO 604, ISO 1798</td><td>Print-direction and rigid-insert comparisons</td><td>Test actual stack specimens, not datasheet plaques.</td></tr>
+      <tr><td>Exposure</td><td>ISO 1817 liquids, SATRA TM344 PU hydrolysis (7/10/14 day intervals), ASTM G154 UV, D1149 ozone</td><td>Aged vs unaged mechanicals</td><td>24 h room-temp immersion + 10 wet/dry cycles + 0.9% saline sweat proxy + 7 days 40°C/high humidity; retest peel, flex, mass, hardness, curves.</td></tr>
+    </table></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>DIY fatigue rig &amp; electronics (AUD, Dec 2026)</h4>
+        <ul class="small">
+          <li>Core Electronics CE08687 20 kg beam load cell A$6.55 (~196 N full scale — good for 80 N coupon); SparkFun HX711 A$19.05 (at 2 Hz the high setting gives only 40 reads/cycle — trend/peak capture needs better); Unexpected Maker TinyPICO ESP32 A$32.25; RS PRO 500 kg S-beam A$589.47 (~4.9 kN, for full-sole loads). <b>Start at A$57.85</b> for coupon electronics + frame, motor, guards, E-stop.</li>
+          <li>Fatigue: guarded geared eccentric, guided platen, spring compliance, travel limit, Hall switch counter; 1–1.5 Hz; verify waveform vs wearer; 5,000-cycle blocks with temperature check (pause if &gt;5°C above field); inspect at 1k/10k/50k/100k/200k/target; measure immediately &amp; after 24 h recovery.</li>
+          <li>Interlock access, independent E-stop, overload shutdown; borrow a university UTM for force calibration, peel and full-shoe curves; prioritise professional impact + wet-slip tests over a homemade drop tower.</li>
+          <li>S-N curve: 80/100/120% of working peak with fixed load ratio/geometry/temperature/frequency; plot stress vs cycles to fracture and to 15% stiffness drift; survivors right-censored. Never convert accelerated overloads or drum metres directly to road km.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Study settings &amp; thresholds</h4>
+        <ul class="small">
+          <li>Baseline condition: clean, unloaded 24 h at 23 ±2°C; log humidity; mark lateral/medial heel, MTH 1 &amp; 5, toe; fixed-light preload; 3 readings/point; Shore A for dense pads, Shore O/OO for foam; keep flat witness coupons.</li>
+          <li>Acceptance gates (proposed): recovered local stack loss ≤10%; stiffness drift ≤15%; matched impact peak rise ≤15%; aged peel ≥80% of fresh and ≥ control; critical grooves ≥1 mm; wet friction ≥90% of own new value and ≥ matched control; no cracks/delamination/bottoming; no smooth patches regardless of depth.</li>
+          <li>Fatigue-strain design: keep lattice at moderate strain (~25–35% at running peak load) with margin before densification; rounded nodes r ≥0.5 mm; struts ≥2 line widths; minimal part cooling on TPU; 0.15–0.2 mm layers at sidewalls.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card checklist" id="tracklist">
+      <h3>600 km validation checklist (tick as you go — saved in this browser)</h3>
+      <label><input type="checkbox" data-k="v1"> <span><b>Freeze the build:</b> CAD revision, material lot, drying, orientation, wall count, nozzle temps, adhesive, cure, mass.</span></label>
+      <label><input type="checkbox" data-k="v2"> <span><b>Bench qualify:</b> ≥3 independently printed specimens per condition; cycle heel &amp; forefoot assemblies at local loads for 1.2× planned contacts (360k run / 468k walk, or mixed 180k run + 234k walk); flex whole shoe for planned contact count; wet peel on matched sacrificial units.</span></label>
+      <label><input type="checkbox" data-k="v3"> <span><b>Inspect one sectioned build</b> for internal voids, incomplete welds, wall dimensions; reject progressive cracks, exposed reinforcement, bottoming, unstable tilt, separation.</span></label>
+      <label><input type="checkbox" data-k="v4"> <span><b>Pilot wearer trial:</b> short dry walks; inspect at 1, 5, 20 km; ramp running; 3 independent wearer/pair trials for an exploratory claim; one custom wearer → replicate builds and limit conclusions to that wearer; matched commercial comparator.</span></label>
+      <label><input type="checkbox" data-k="v5"> <span><b>Inspections at 0, 50, 100, 200, 300, 400, 500, 600 km</b> + incidents: GPS, steps, same route/pace/socks/orthosis/photo angles; mass, stack at marked points, tread depth, Shore, ball rebound, comfort RPE, pain log; pressure map at 0/300/600 km.</span></label>
+      <label><input type="checkbox" data-k="v6"> <span><b>Stop criteria:</b> growing cracks / loose tread / unstable plates / delamination &gt;10 mm / bond gap &gt;10 mm / stack loss &gt;15% / rebound loss &gt;25% / new pain &gt;48 h / exposed CF or sharp edge → stop and inspect.</span></label>
+      <label><input type="checkbox" data-k="v7"> <span><b>Pass at 600 km</b> only if structural + fit checks pass and gates above met; report every pair, worst side, median/range, time to first failure, censored withdrawals. With 0 failures in 3 pairs the one-sided 95% survival lower bound is only ~37% — 29/29 would be needed for 90%.</span></label>
+      <label><input type="checkbox" data-k="v8"> <span><b>Serviceability:</b> plan replaceable outsole/insole; report unrepaired life (first functional failure/replacement) separately from service life (documented consumable changes); record repair cost, downtime and km on each component.</span></label>
+    </div>
+    <p class="small muted">Full notes: <a href="08-durability-testing-standards.md">research/08-durability-testing-standards.md</a> · <a href="sole-engineering.md">sole-engineering.md</a></p>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="panel" id="p-products">
+    <h2>Market, startups &amp; what to copy</h2>
+    <div class="callout"><b>The gap a determined individual can fill:</b> orthotic-grade custom fit + repairability + multi-zone materials + a verified 600 km life. No product covers all four.</div>
+    <div class="tw"><table>
+      <tr><th>Category</th><th>Players &amp; prices (Dec 2026)</th><th>Lesson</th></tr>
+      <tr><td>Fully printed scan-fitted shoes</td><td><b>Zellerfeld</b> (US$159–250; Nike Air Max 1000.3 $179; 3–4 week delivery; Volumental partnership Jun 2026); <b>PollyFab</b> ($80–200); HUGO loafer €229; Vivobarefoot sandals/hybrids</td><td>Only Zellerfeld sells at consumer scale; no published km-scale durability. Built for lifestyle wear; owns in-house printer farm + proprietary TPU.</td></tr>
+      <tr><td>Brand midsoles only</td><td>adidas 4D/4DFWD (Carbon DLS, 1M+ midsoles), Brooks 3DNA (HP MJF, test-and-learn), New Balance (Formlabs), UA Architech, Kiprun KIPNEXT 3D (~US$250 China)</td><td>Industry keeps knit/mesh uppers and prints midsoles. Performance benchmark = PEBA foam + carbon plate + knit upper at $250–330.</td></tr>
+      <tr><td>Printed custom insoles (viable)</td><td><b>Superfeet ME3D</b> $110–140 (Max +$30; iPhone 13+/iOS 26 scan; stability lattice scaled to body mass + 4.5/6.5 mm SuperRev foam; 5–10 days; 60-day guarantee; HP MJF reported); <b>Kila</b> $249 (FaceID scan, NanoPEBA foam, San Diego); Aetrex 3D-printed orthotic ~$150 (Albert scanner, 3.5 mm PP); Perth clinic custom printed orthoses ~A$650; TAC Victoria custom moulded orthosis A$328.91</td><td>Copy the pattern: fast phone/store scan → parametric lattice driven by mass/arch/length → printed cap + foam top → days delivery → guarantee. Build insoles first — proven segment with a clear scan-to-print loop.</td></tr>
+      <tr><td>Repairable / modular</td><td><b>HEZO</b> (replaceable tread, liner, shell; 60-day fit guarantee with 50% refund); AYAME (hand-measured, resoles)</td><td>Clearest differentiator vs Zellerfeld: modular wear zones, fit risk reversed.</td></tr>
+      <tr><td>Print bureaus</td><td>JLC3DP FDM TPU from US$3 (250 mm cube, 72 h), PCBWay, Craftcloud, Xometry (MJF TPU 88A), Shapeways (MJF TPU), Fictiv (SLS 88A), Protolabs (70A)</td><td>Use for benchmark parts, not iterations; no published per-cm³ rates — upload STL for quotes; strip personal scan data.</td></tr>
+      <tr><td>Open source / DIY</td><td><b>Gensole</b> (browser variable-density TPU/TPE insole generator, exports AMF; free for makers/non-commercial; no orthotic corrections); Ergono3D (commercial); TU Delft pressure-driven gyroid thesis; Snapmaker U1 guide (41 h 21 m, 704 g); Hackaday homebrew; Sloffies; MakerWorld/Printables STLs</td><td>Shared STL ecosystem is slides, sandals and insoles — <b>no documented km-scale home-printed running shoe exists</b>. No open-source end-to-end pipeline.</td></tr>
+    </table></div>
+    <div class="grid">
+      <div class="card"><h4>Economics lessons</h4><p class="small">MJF printers (US$270–500k) are why small companies print insoles/parts, not whole shoes. A home maker has no capex problem but a time problem (20–55 h/pair + iteration). Zellerfeld + Superfeet absorb capex with scale; local production is the home advantage.</p></div>
+      <div class="card"><h4>Failure lessons</h4><p class="small">Feetz closed by late 2018 (reasons not sourced; likely fit returns/unit economics — inference). Consumer printed shoes struggle on fit repeatability, durability perception, wet/dirt performance and aesthetic bulk.</p></div>
+      <div class="card"><h4>What to buy and wear-test as baselines</h4><p class="small">A Zellerfeld pair (if available in your size) as the printed lifestyle benchmark; Superfeet ME3D or Kila insole; ASICS Gel-Cumulus 28 (A$240) and adidas Adizero EVO SL (A$204–240) as measurable controls; MJF TPU midsole quote from a bureau.</p></div>
+    </div>
+    <p class="small muted">Full notes: <a href="05-existing-products-market-survey.md">research/05-existing-products-market-survey.md</a></p>
+  </section>
+
+  <!-- ================= USE CASES ================= -->
+  <section class="panel" id="p-usecases">
+    <h2>Use-case requirements &amp; picker</h2>
+    <div class="callout">Start with a <b>walking shoe and a neutral road trainer</b>. Share the foot model, removable footbed interface and upper patterns; change cushioning, flex line, tread and reinforcement per activity. A tall springy road platform is a poor starting point for a lateral cut, loaded squat or cleat.</div>
+    <div class="btns" id="useBtns"></div>
+    <div class="card" id="useCard"></div>
+
+    <h3>Full scorecard table</h3>
+    <div class="tw"><table>
+      <tr><th>Activity</th><th>Heel / drop · g per shoe</th><th>Life test</th><th>Weights (cushioning, stability, grip, flex, mass)</th><th>Essential build &amp; pass check</th></tr>
+      <tr><td>Walk / commute</td><td>26–34 / 5–10 · 260–340</td><td>600 km</td><td>45332</td><td>Siped heel, forefoot grooves, durable mesh. Wet turn and stair grip.</td></tr>
+      <tr><td>Stand / older</td><td>20–28 / 3–7 · 240–320</td><td>800 h</td><td>45532</td><td>Firm perimeter, broad heel, easy closure. No creep-induced lean after shift.</td></tr>
+      <tr><td>Daily road</td><td>32–39 / 6–10 · 240–290</td><td>600 km</td><td>44334</td><td>60–70% ER, mild rocker, no plate. No bottoming or hot spots.</td></tr>
+      <tr><td>Stability road</td><td>33–38 / 6–10 · 270–320</td><td>600 km</td><td>45323</td><td>55–65%, broad waist, asymmetric flares, no plate. Compare neutral under fatigue.</td></tr>
+      <tr><td>Long run</td><td>35–40 / 6–10 · 250–310</td><td>600 km</td><td>54423</td><td>60–72%, gradual rocker, no plate. Swollen-foot fit, late-run heel hold.</td></tr>
+      <tr><td>Tempo / 5–10 km</td><td>28–37 / 4–9 · 190–245</td><td>400 km</td><td>33445</td><td>68–78%, quick rollover, optional nylon plate. Fast corners/toe-off.</td></tr>
+      <tr><td>Half / marathon race</td><td>35–39 / 5–9 · 190–240</td><td>250 km performance, 600 km structure</td><td>53425</td><td>72–80%, strong rocker, optional composite. Pace trial after long effort.</td></tr>
+      <tr><td>Rocky trail</td><td>26–33 / 4–8 · 260–330</td><td>600 km</td><td>44533</td><td>3–4.5 mm broad sticky lugs, forefoot shield, toe rand. Wet slab + point loads.</td></tr>
+      <tr><td>Mud / wet grass</td><td>28–36 / 5–11 · 280–350</td><td>500 km</td><td>34533</td><td>5–7 mm spaced chevrons, reversed heel, drain mesh. Shed clay without lug tears.</td></tr>
+      <tr><td>Hiking / pack</td><td>30–39 / 7–13 · 380–550</td><td>800 km</td><td>45521</td><td>4–6 mm lugs, heel brake, shank, reinforced toe. Loaded descent + traverse.</td></tr>
+      <tr><td>Basketball</td><td>24–31 / 4–8 · 320–390</td><td>120 h</td><td>55522</td><td>Shank, radial rubber, heel cup, lateral flare. Landing + 90° cut.</td></tr>
+      <tr><td>Tennis</td><td>26–32 / 6–10 · 340–425</td><td>120 h</td><td>45522</td><td>Drag guard, pivot zone, heel wall. Slide stops without catching.</td></tr>
+      <tr><td>Squash</td><td>18–26 / 4–8 · 270–350</td><td>120 h</td><td>35543</td><td>Non-marking herringbone, TPU counter. Deep lunge + reversal.</td></tr>
+      <tr><td>CrossFit / HIIT</td><td>18–25 / 3–7 · 280–350</td><td>200 h</td><td>35433</td><td>Flat rigid heel, flexible toe, rope wrap. Loaded squat + repeated hops.</td></tr>
+      <tr><td>Cycling (road / gravel / commute)</td><td>Retain donor stack/pitch · 230–280 / 260–340 / 320–420</td><td>500 h each</td><td>15115 / 15423 / 34442</td><td>Match pedal, preserve release clearance. Clip cycles + loaded walk where applicable.</td></tr>
+    </table></div>
+    <p class="small muted">Score: rate each candidate 0–5 on cushioning, stability, grip, flex, low mass; multiply each by the activity’s weight digits, sum, divide by sum of weights, ×20 → score out of 100. Require a pass on every row-specific check first; missing test data = unranked.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Overrides &amp; special populations</h4>
+        <ul class="small">
+          <li><b>Wide forefoot / bunion / high instep:</b> expand under metatarsals, move seams/overlays off prominences, compliant knit windows, adjustable gusset; lock heel separately. Sizing up alone moves flex line.</li>
+          <li><b>Orthotics:</b> scan device seated; replace liner; recalculate effective drop. Example: 8/3 mm device replaces 5 mm flat liner → heel +3 mm, forefoot −2 mm = +5 mm pitch. Recheck counter engagement + dorsal clearance.</li>
+          <li><b>Older / falls:</b> low broad firm platform, secure adjustable fastening, modest toe bevel, slip-tested outsole; check turns/thresholds/stairs; no loose slides.</li>
+          <li><b>Plantar heel pain / metatarsalgia:</b> contoured insert + moderate pitch; removable dome 5 mm proximal to MT heads with pressure checks both sides.</li>
+          <li><b>Diabetes with neuropathy/prior ulcer/poor circulation:</b> clinician-led footwear only; no unsupervised wear trials. IWGDF extra length 10–20 mm, adequate width/depth, no internal pressure points; healed ulcer: ≥30% peak reduction or &lt;200 kPa.</li>
+          <li><b>Children:</b> growth checks over distance; ≥6 mm, ideally 10 mm toe space; flexible forefoot, adjustable closure, frequent remeasure.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Activity-specific notes</h4>
+        <ul class="small">
+          <li><b>Walking/road:</b> peak vertical ~1–1.5 BW walk, 2–2.9 BW run; measure shear separately. Rocker onset 65–70% from heel (shift 60–65% for earlier rollover). Avoid hard medial post from static arch scan (Cochrane: no injury benefit from posture-based shoe selection in military trials).</li>
+          <li><b>Trail/hiking:</b> −9° running impact +54%, braking +73%; 0.8–1.5 mm segmented nylon rock shield; wrap abrasion rand; gusset + low drains; test water retention/drying time.</li>
+          <li><b>Court/gym:</b> Sabrina 3 torsional resistance 17.9 N·m, Metcon 10 16.6 N·m → start ~16–20 N·m on same fixture; heel counter firm 4–5/5; test dusty courts.</li>
+          <li><b>Cycling:</b> at 250 W/90 rpm/170 mm cranks mean tangential force ~156 N; seated 400 W carbon shoes +18% peak forefoot pressure vs stiffest. Use round toe, secure heel, thin pressure-spreading footbed; retain commercial cleat chassis/inserts/fasteners; never printed threads in flexible TPU.</li>
+          <li><b>Race rules (Apr 2026 World Athletics):</b> 40 mm road stack limit, at most one rigid structure in non-spiked shoes, approval requirements; medical customisation/orthotics separate. Confirm event rules before promising race eligibility.</li>
+          <li><b>Minimalist / recovery:</b> 6–10 mm zero-drop broad flexible for 400 km; recovery slides 25–35 mm heel, 4–8 mm drop, cupped, washable, wet-grip rubber for 150 h.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Full notes: <a href="10-sports-use-cases.md">research/10-sports-use-cases.md</a></p>
+  </section>
+
+  <!-- ================= ORTHOTICS ================= -->
+  <section class="panel" id="p-orthotics">
+    <h2>Orthotics &amp; clinical design guidelines</h2>
+    <div class="callout"><b>Custom ≠ proven better.</b> Cochrane 2022 (11 trials, 1,332 people): custom foot orthoses beat sham clearly only for <b>painful pes cavus</b> (~11/100 pain points at 3 months). For plantar heel pain, forefoot RA pain and juvenile arthritis they did <b>not</b> beat prefabricated or sham comparators. Comfort rises consistently — and comfort links to a small running-economy gain. Where custom earns its keep: <b>pressure redistribution</b> (diabetic/high-risk feet, painful forefoot).</div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Design levers with evidence</h3>
+        <div class="tw"><table>
+          <tr><th>Lever</th><th>Effect</th><th>Notes</th></tr>
+          <tr><td>Rocker sole</td><td><b>Up to ~65%</b> forefoot peak pressure reduction</td><td>Strongest evidence; easy to build into printed sole; mild forefoot rocker apex ~50–55% length</td></tr>
+          <tr><td>Metatarsal pad + arch support</td><td>~36–39% forefoot peak reduction; met pad alone cut ~680→430 kPa</td><td>Pad apex 6–10 mm proximal to MT heads, 5–8 mm high; re-map both sides of dome</td></tr>
+          <tr><td>Arch fill / posting / skive</td><td>Modest correction beats heroic correction</td><td>Match standing contour then lift ≤3–4 mm first build; medial skive off by default, max 2 mm (deeper skives/over-cut arches increased local pressure)</td></tr>
+          <tr><td>Diabetic offloading (IWGDF 2023)</td><td>≥30% in-shoe peak pressure reduction vs current therapeutic footwear OR &lt;200 kPa</td><td>Strong recommendation for healed plantar ulcer (moderate certainty); requires calibrated in-shoe system (2 cm² sensors) — clinical, not DIY</td></tr>
+          <tr><td>3D-printed orthoses</td><td>At least as good as conventional on comfort/function</td><td>2025 review of 62 studies (33 insole-type); two trials found lower comfort with printed shells; little data on shell thickness/lattice params; one study: lattice insole compression set 9.5% vs foam 25% at 1M cycles</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>Spec direction for this project</h3>
+        <ul class="small">
+          <li><b>Positioning:</b> comfort-and-fit-optimised shoe for healthy adults, with a clinician-friendly removable insole slot — not a medical device.</li>
+          <li><b>Insole:</b> replaceable 3.0–4.5 mm total = printed base 1.5–2 mm (TPU 90A–55D gyroid/Voronoi zones) + replaceable top cover 1.5–2.5 mm EVA/Poron, perforated.</li>
+          <li><b>Zones:</b> heel softer (60–70A-equivalent lattice), arch firmer (90–95A closed), forefoot softer cushion blending into rocker, 1st MT head relief + optional stiff toe lever.</li>
+          <li><b>Heel cup:</b> 14–18 mm walls, firm TPU 55D or PA, smooth blend to sole.</li>
+          <li><b>Shoe volume:</b> remove stock lining; add ≥5 mm toe-box depth headroom; model sock thickness; fit-tested with the insole <b>in</b>; orthotic slot sized for a clinician-made 3–5 mm device.</li>
+          <li><b>Durability targets:</b> lattice cyclic compression at 300 kPa ≥1M cycles, deformation ≤10–12%; shell dynamic bend ≥2M cycles; replace top cover at 200–300 km, insole ~600 km; all user-replaceable.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>When DIY is safe / not safe</h3>
+        <p class="small"><b>Safe zone (healthy adult, no neuropathy):</b> comfort tuning, mild arch support, heel-cup control, forefoot cushioning, mild rocker, mild met pad; change one parameter at a time.</p>
+        <p class="small"><b>Must see a clinician first:</b> diabetes with any neuropathy/loss of protective sensation/PAD/prior ulcer (IWGDF risk 1–3); children; rigid/structural deformity (rigid flatfoot, Charcot, severe hallux valgus, hammer/claw toes with callus); post-surgical/post-fracture, active infection, open wounds, rheumatoid with ulcers, unexplained persistent pain, night pain, swelling, redness; vascular disease, severe oedema, numbness.</p>
+        <p class="small"><b>Red flags — stop:</b> pain worsening over 2–3 days of wear, numbness/tingling, hot spots/red marks persisting &gt;20–30 min after removal, blisters, callus under a met head, bruising, new knee/hip/back pain, cramped toes.</p>
+      </div>
+      <div class="card">
+        <h3>Iterative fit &amp; wear-in protocol</h3>
+        <ol class="small">
+          <li>Baseline comfort VAS 0–10 at 10 min, 1 h, end of day in each shoe.</li>
+          <li>Wear-in: 1–2 h day 1, add 1–2 h/day, build over 1–2 weeks; no running first 1–2 weeks (typical orthotic practice).</li>
+          <li>Change one parameter per iteration (arch height, heel cup, met pad); keep a log.</li>
+          <li>Inspect skin after every wear for the first fortnight; photograph pressure marks.</li>
+          <li>Pressure verification: ideal in-shoe sensors (Pedar-class); fallback pressure-indicating film, ink mat, phone apps (low accuracy). Never treat a DIY sensor as a clinical safety check.</li>
+          <li>Validation: bench compression/set/lattice stiffness; in-shoe pressure for at least the builder; staged wear 50 → 150 → 300 → 600 km with comfort VAS + photos; podiatry/physio review before offering to others.</li>
+        </ol>
+        <p class="small muted"><b>Avoid:</b> claiming to treat plantar fasciitis; aggressive arch fill/medial skives; gluing a lattice directly into the shoe (no replacement); lending to diabetic/neuropathic users without clinician sign-off.</p>
+      </div>
+    </div>
+    <p class="small muted">Full notes: <a href="orthotics-clinical-design.md">research/orthotics-clinical-design.md</a></p>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section class="panel" id="p-plan">
+    <h2>Execution plan, costs &amp; safety</h2>
+    <div class="callout"><b>The one-paragraph answer:</b> start with one well-dried TPU 90–95A on a reliable enclosed printer; learn the loop on flat coupons → sandal → cupsole with donor upper; add soft/foaming TPU, PA-CF and PLA supports only once single-material soles survive 100 km. Materials cost A$55–145 per complete pair; the real cost is 20–55 printer-hours/pair + iteration + wear testing. Design everything except the midsole to be replaceable; the midsole sets the life.</div>
+
+    <h3>Stage-by-stage workflow</h3>
+    <div class="tw"><table>
+      <tr><th>#</th><th>Stage</th><th>Tools / methods</th><th>Gate before moving on</th></tr>
+      <tr><td>1</td><td>Measure/scan feet + pressure</td><td>Free TAF Volumental scan + STL request; phone/structured-light scan; callipers; foam crush box; clinic pressure session; gait video</td><td>Repeat scans agree within ±2 mm on length/width (suggested)</td></tr>
+      <tr><td>2</td><td>Last / fit model + insole</td><td>Morph base last to scan in Blender/Rhino/Fusion; print PLA last + fit template (sole outline + heel cup)</td><td>PLA template feels right standing/lunging with actual socks</td></tr>
+      <tr><td>3</td><td>Design sole</td><td>Shell + zone map (heel crash, midfoot stability, forefoot propulsion, wear zones); modifier meshes per zone; cupsole rim/stitch channel</td><td>Printable with only light support; walls ≥1.5–2 mm; fits chosen printer bed with brim/tower</td></tr>
+      <tr><td>4</td><td>Simulate/FEA</td><td>Homogenised lattice blocks in PrePoMax/CalculiX or FEBio, hyperelastic/hyperfoam fitted to coupons; heel + forefoot load cases</td><td>Predicted deflection within ±25% of coupon tests (calibrate FEA to coupons, never reverse)</td></tr>
+      <tr><td>5</td><td>Coupons &amp; micro-tests</td><td>40×40×20 mm cubes per zone recipe, peel strips, abrasion blocks; hardness, compression, ball-drop rebound, fatigue, peel, wet slip</td><td>Each zone hits target stiffness and survives ≥100k cycles without strut cracks; peel ≥4 N/mm (check)</td></tr>
+      <tr><td>6</td><td>Print sole(s)</td><td>Toolchanger or single TPU; zone modifiers; PLA supports; dry box; print flat outsole-down</td><td>Mass within ±5% slicer estimate; no visible under-extrusion; dimensions ±1 mm</td></tr>
+      <tr><td>7</td><td>Make/obtain upper</td><td>Donor strobel upper (months 1–3) → pattern from last, cut-and-sew engineered mesh + TPU film + printed heel counter (months 3–9)</td><td>Upper fits last without wrinkles; heel counter stiff, padded; eyestays take lace tension</td></tr>
+      <tr><td>8</td><td>Assemble</td><td>Printed cupsole rim + stitch channel; primer + contact cement; vacuum/bladder press; side stitch; removable insole; cure 24–72 h</td><td>Peel ≥4 N/mm on matching coupons (cohesive preferred); passes after 48 h soak + 1,000 flexes</td></tr>
+      <tr><td>9</td><td>Fit &amp; gait check</td><td>5 km walk → 5 km run; slow-mo video; pressure re-map if available; comfort/pain log</td><td>No hotspots/numbness; asymmetry no worse than control shoe</td></tr>
+      <tr><td>10</td><td>Wear test</td><td>Protocol at 0/10/25/50/100/200/300/400/500/600 km; control shoe; fixed marks</td><td>Meets kill/continue criteria; no pain; no structural failure</td></tr>
+      <tr><td>11</td><td>Repair/replace</td><td>New outsole, insole top cover, laces; rebond pads; inspect lattice</td><td>Repaired shoe passes stage 9 again</td></tr>
+    </table></div>
+
+    <h3>Budget tiers (AUD) — calibrated for US/AUS 9 → largest 12</h3>
+    <div class="grid">
+      <div class="card"><h4>~A$2,000 · learn the loop (fits US 9–12)</h4><p class="small"><b>QIDI Max4 (A$1,449)</b> + dryer, 3× TPU 95A + 1× TPU 85A + PLA, Shore A durometer (~A$200), callipers, free store scan, Fusion/Orca, contact cement + primer, P2 mask, gloves, glasses, 0.6 hardened nozzle.<br><b>Unlocks:</b> single-TPU soles for the whole size range, zoned by geometry, PLA supports, coupon testing, sandals/slides, donor resole. Add scanner at the A$3k tier.</p></div>
+      <div class="card"><h4>~A$3,000 · fit + data</h4><p class="small"><b>QIDI Max4 (A$1,449)</b> + Revopoint POP 3 Plus scanner (~A$850) or clinic pressure session + PAHT-CF + foaming TPU + filtration/exhaust + DIY compression/fatigue rig (A$300–600).<br><b>Unlocks:</b> own scans, 2-material density via foaming TPU, separate PA-CF shank/counters, repeatable stiffness/fatigue data. (A P3C+Max4 combo is ~A$3.4k and adds toolchanger multi-material for smaller parts, but not needed to start.)</p></div>
+      <div class="card"><h4>~A$6,000 · multi-material that fits up to 12</h4><p class="small"><b>Prusa XL+ dual (~A$4,315–5,000)</b> + metro/Revopoint-class scanner, used walking-foot/post-bed sewing machine, heat press + TPU hot-melt film, lasting tools, vacuum-bag sole press. <b>Alternative:</b> Bambu H3C (A$3,999) if your size 12 last outline verifies ≤~315 mm on the 330×320 bed (or you accept printing the largest pair on the Max4).<br><b>Unlocks:</b> US 9–12 soles with independent dual extrusion, CF plates, cut-and-sew/strobel uppers, cupsole assembly.</p></div>
+      <div class="card"><h4>~A$10,000 · data-driven two-machine shop</h4><p class="small">Add <b>Max4 + H3C</b> pairing (or XL+ 5T), Moticon OpenGo (~A$2,700+), ventilated workshop extraction, post-bed machine, 2–3 Hz cycling rig + ball-drop camera, bureau MJF TPU midsole benchmark.<br><b>Beyond:</b> Kniterate (now ~$26k) / used industrial flat knitter; MJF/SLS runs for small batches; knit uppers.</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Per-pair material cost (US M9–10 running sole)</h4>
+        <div class="tw"><table>
+          <tr><th>Component (pair)</th><th class="num">g</th><th class="num">A$</th></tr>
+          <tr><td>Midsole TPU 90–95A + walls</td><td class="num">260–360</td><td class="num">10–28</td></tr>
+          <tr><td>Comfort zones / foaming TPU</td><td class="num">40–80</td><td class="num">3–9</td></tr>
+          <tr><td>Outsole TPU 95A/64D</td><td class="num">100–130</td><td class="num">4–10</td></tr>
+          <tr><td>Plate/shank PA-CF or TPU-CF</td><td class="num">30–50</td><td class="num">4–7</td></tr>
+          <tr><td>PLA support/interface</td><td class="num">30–150</td><td class="num">1–5</td></tr>
+          <tr><td>Purge waste (toolchanger conservative)</td><td class="num">5–30</td><td class="num">1–2</td></tr>
+          <tr><td><b>Sole materials</b></td><td class="num"><b>470–800</b></td><td class="num"><b>23–61</b></td></tr>
+          <tr><td>Adhesive/primer/thread/laces/insole + upper + finish</td><td class="num">—</td><td class="num">32–84</td></tr>
+          <tr><td><b>Complete pair, materials only</b></td><td class="num">—</td><td class="num"><b>55–145</b></td></tr>
+        </table></div>
+        <p class="small muted">Single-nozzle AMS swaps instead add 100–400 g purge. Soft TPU 2–4 mm³/s, 95A 6–12 mm³/s → ~200 cm³/shoe = 10–28 h/shoe. Rubber outsole sheet: Vibram 4 mm ~€87, generic 3 mm ~US$13 — one sheet often covers 1–2 pairs. Resoling budget with a cobbler.</p>
+      </div>
+      <div class="card">
+        <h4>Practical TPU print rules</h4>
+        <ul class="small">
+          <li><b>Orientation:</b> flat, outsole on bed (layers parallel to ground; compression across layers, flex in-plane, crisp tread; PLA support under toe spring/rocker).</li>
+          <li><b>Supports:</b> PLA interface (light colour), 0–0.2 mm Z gap, tree only where needed. Never PETG next to TPU (bonds strongly) or same-TPU (nightmare to remove).</li>
+          <li><b>Bed:</b> textured PEI + glue-stick release, 50–60°C; cool, flex plate, IPA wick under edge.</li>
+          <li><b>Speed/flow:</b> soft TPU 20–40 mm/s outer walls; disable dynamic flow calibration for TPU, feed by hand; above ~50 mm/s Creality saw under-extrusion/interlayer cracks.</li>
+          <li><b>Retraction:</b> off or ≤0.5–1 mm; no Z-hop; dry first, then drop temp 5°C at a time if stringing.</li>
+          <li><b>Temp/layers:</b> 210–235°C typical TPU; 250–270°C foaming; 0.2 mm on 0.4 nozzle; 0.6 nozzle 0.25–0.3 mm for 95A midsoles (stronger/faster); 2–3 walls; fewer well-fused layers.</li>
+          <li><b>Zoning:</b> gyroid 10–25% cushion, triangle/cubic firm, modifier meshes; change density ±3% steps; explicit TPMS sheets bridge better than beam lattices in FDM.</li>
+          <li><b>Calibrate each spool:</b> temperature tower → max volumetric flow → flow ratio (wall thickness; one guide needed 105%) → pressure advance → 40 mm forefoot test.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Roadmap</h3>
+    <div class="split">
+      <div class="card">
+        <h4>90-day starter</h4>
+        <div class="timeline">
+          <div class="item"><b>Weeks 1–2:</b> printer + safety gear; TAF Volumental scan (ask STL), phone scan, callipers/girths; clinic pressure if possible; set up exhaust/filtration; dry + calibrate TPU 95A and 85A.</div>
+          <div class="item"><b>Weeks 3–4:</b> coupon matrix — 3 infill patterns × 4 densities × 2 TPUs = 24 cubes; Shore, compression, ball rebound; start recipe library.</div>
+          <div class="item"><b>Weeks 5–6:</b> build fatigue rig; 100k cycles on 4 best recipes; peel coupons 2 adhesives × 2 preps.</div>
+          <div class="item"><b>Weeks 7–8:</b> printed slides/sandals (single material, modifier zones) for walking feedback; print + wear PLA fit template.</div>
+          <div class="item"><b>Weeks 9–10:</b> donor-upper resole — printed cupsole midsole/outsole bonded + stitched to donor upper; first 25 km walk.</div>
+          <div class="item"><b>Weeks 11–12:</b> add second material (foaming TPU heel/forefoot inserts or PLA-supported rocker); second resole; start 100 km wear protocol.</div>
+          <div class="item"><b>Week 13:</b> review first failure by zone, stiffness loss, comfort — decide if multi-material beats geometry-only zoning.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h4>12-month</h4>
+        <div class="timeline">
+          <div class="item"><b>Months 1–3:</b> above; exit = single-TPU cupsole on donor upper reaches 100 km without bond/lattice failure.</div>
+          <div class="item"><b>Months 4–5:</b> multi-material comfort zones + encapsulated PA-CF/TPU-CF shank; FEA of homogenised zones calibrated to coupons; buy scanner if phone scans inconsistent.</div>
+          <div class="item"><b>Months 6–7:</b> first own upper — pattern from last, cut-and-sew mesh, strobel, hot-melt overlays, printed heel counter; walking-foot/post-bed machine.</div>
+          <div class="item"><b>Month 8:</b> 300 km checkpoint on v2 running shoe; MJF bureau benchmark midsole for comparison.</div>
+          <div class="item"><b>Months 9–10:</b> v3 from wear data: replaceable outsole pods (bonded rubber or 64D TPU), in-shoe pressure validation.</div>
+          <div class="item"><b>Month 11:</b> 600 km on v2/v3 against control; document degradation curve.</div>
+          <div class="item"><b>Month 12:</b> freeze v1.0 recipe — last, zone map, materials, print profile, assembly SOP, wear protocol; explore knit outsourcing or printed upper for v2.0.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h4>Top 10 mistakes to avoid</h4>
+        <ol class="small">
+          <li>Printing whole shoes before coupon data (40 h + 0.5 kg per failure, little learning).</li>
+          <li>Feeding soft TPU (&lt;90A) through AMS-style feeders or mixing TPU + nylon in one nozzle.</li>
+          <li>Printing wet TPU / open spool on a 40 h job → bubbles, stringing, weak layers.</li>
+          <li>Same-TPU or PETG supports under TPU — nearly impossible to remove; use PLA interface.</li>
+          <li>Relying on glue alone for upper–sole — add rim, stitching or mechanical lock.</li>
+          <li>Bare CF plate or hard PA next to foot/exposed at edge → hotspots + shard hazard.</li>
+          <li>Calibrating FEA to datasheets instead of printed coupons.</li>
+          <li>Changing several variables per iteration; change one zone/material and log.</li>
+          <li>Ignoring ventilation (foaming TPU 250–270°C, nylon, solvent cements).</li>
+          <li>Jumping to long runs in a new shoe — ramp up, keep control, stop on new pain.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>Safety essentials</h4>
+        <div class="tw"><table>
+          <tr><th>Hazard</th><th>Control</th></tr>
+          <tr><td>TPU fumes/UFPs/VOCs (isocyanates, HCN, CO, NOx above ~230°C; foaming grades 250–270°C)</td><td>Enclosed printer <b>exhausted outdoors</b>; HEPA for particles + activated carbon for VOCs (replace carbon regularly); not a bedroom; low-end temp; leave room during long foaming prints.</td></tr>
+          <tr><td>PA / CF / GF dust &amp; sharp fragments</td><td>P2/N95 + glasses when cutting/sanding; wet-sand; HEPA vacuum, never compressed air; nitrile gloves.</td></tr>
+          <tr><td>Adhesives/solvents (contact cements flammable)</td><td>Organic-vapour respirator (A1/A2 + P2), cross-ventilation, no ignition, sealed storage, gloves.</td></tr>
+          <tr><td>Skin contact</td><td>Fabric insole top cover; 48 h patch-test new filaments; fully cure adhesives.</td></tr>
+          <tr><td>Biomechanical</td><td>Ramp wear; clinician review for diabetes/neuropathy/deformity; stop on pain/skin damage.</td></tr>
+          <tr><td>Slip/trip, structural failure</td><td>Rubber outsole patches; wet-ramp test; round rims; fatigue-test first; encapsulate plates; inspect each checkpoint.</td></tr>
+          <tr><td>Fire / microplastics</td><td>Smoke alarm, non-combustible surroundings, camera monitor, no daisy-chained leads, dry-powder/CO2 extinguisher. Replaceable outsoles; collect sanding/purge waste.</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <p class="small muted">Full notes: <a href="07-execution-workflow-budget-safety.md">research/07-execution-workflow-budget-safety.md</a> · <a href="08-durability-testing-standards.md">08-durability-testing-standards.md</a></p>
+  </section>
+
+  <!-- ================= SOURCES ================= -->
+  <section class="panel" id="p-sources">
+    <h2>Research files &amp; open questions</h2>
+    <p>Twelve subagent reports, each with its own cited source list (URLs, dates, confidence tags). Click to open the full markdown in the workspace.</p>
+    <div class="grid">
+      <div class="card filelink"><a href="printers-hardware-multimaterial.md"><b>Printers &amp; multi-material hardware</b></a><span class="small muted">3.2k words · 80 sources · shortlist: QIDI Max4, Bambu H3C, Prusa XL+ dual; P3C/Plus5 verified; fit-test math; process/failure modes; outsourcing.</span></div>
+      <div class="card filelink"><a href="materials-filament-matrix.md"><b>Materials — filament matrix</b></a><span class="small muted">5.5k words · hardness ladder, product matrix, foaming TPU, PEBA, CF/GF, bonding, durability evidence, zone map, safety.</span></div>
+      <div class="card filelink"><a href="sole-engineering.md"><b>Sole engineering &amp; biomechanics</b></a><span class="small muted">3.2k words · 48 sources · geometry windows, foam table, lattice fractions, plates, wear surface, orthotic loop, first-pair cross-section.</span></div>
+      <div class="card filelink"><a href="04-scanning-measurement.md"><b>Scanning, gait &amp; plantar pressure</b></a><span class="small muted">4.5k words · TAF=Volumental, Aetrex, Footscan, DIY stacks, protocols, accuracy caveats, measurement→design mapping.</span></div>
+      <div class="card filelink"><a href="05-software-cad-simulation.md"><b>Software, CAD, lattices &amp; FEA</b></a><span class="small muted">5.5k words · free pipeline, three phases, homogenised simulation, published findings, learning order.</span></div>
+      <div class="card filelink"><a href="02-uppers-textiles-knitting.md"><b>Uppers, textiles &amp; knitting</b></a><span class="small muted">3.6k words · materials/prices, Kniterate/Brother/AYAB, cut-and-bond hybrid, pattern/lasting/bonding, AU suppliers.</span></div>
+      <div class="card filelink"><a href="03-printed-uppers-nonplanar.md"><b>Printed uppers &amp; non-planar printing</b></a><span class="small muted">3.9k words · Zellerfeld/PollyFab/Hilos, TPU-on-textile peel data, PancakeSlicer/CurviSlicer/Open5x/TOP.E, experiment ladder.</span></div>
+      <div class="card filelink"><a href="08-durability-testing-standards.md"><b>Durability, testing &amp; 600 km validation</b></a><span class="small muted">3.6k words · 62 sources · cycle math, standards table, AU DIY rig pricing, validation checklist, pass gates.</span></div>
+      <div class="card filelink"><a href="05-existing-products-market-survey.md"><b>Existing products &amp; market survey</b></a><span class="small muted">4.5k words · Zellerfeld/brands/insoles/bureaus/open-source, gap analysis, what to copy.</span></div>
+      <div class="card filelink"><a href="10-sports-use-cases.md"><b>Sports &amp; use-case requirements</b></a><span class="small muted">3.4k words · 61 sources · fit tables, sizing, benchmarks, 15-activity scorecard, overrides.</span></div>
+      <div class="card filelink"><a href="orthotics-clinical-design.md"><b>Orthotics &amp; clinical evidence</b></a><span class="small muted">4.4k words · condition-by-condition evidence, IWGDF targets, design levers, spec, safety exclusions.</span></div>
+      <div class="card filelink"><a href="07-execution-workflow-budget-safety.md"><b>Execution, costs, safety &amp; build plan</b></a><span class="small muted">6.6k words · stages/gates, cost tables, budget tiers, assembly/bonding, coupon tests, safety, 90-day &amp; 12-month roadmaps.</span></div>
+    </div>
+
+    <h3>Open questions the team flagged (decide before buying/printing)</h3>
+    <div class="grid2">
+      <div class="card"><ul class="small">
+        <li>What is the widest finished sole outline at the longest foot size (incl. heel flare)? Does it fit 256 mm (P3C/X2D) or does it force 320–390 mm (H3C/XL+/Max4)?</li>
+        <li>Is a planned resole acceptable within 600 km, and at what cost/downtime? What counts as failure?</li>
+        <li>What are the wearer’s mass, habitual drop, step lengths, surfaces, existing orthotic thickness, pain history?</li>
+        <li>Will the shoes be sold or only personal? (Rules out most free CAD/FEA licences and triggers safety/medical claims considerations.)</li>
+      </ul></div>
+      <div class="card"><ul class="small">
+        <li>PEBA↔TPU co-print bond strength; whether foaming TPU/PEBA survives ≥300k cycles; polyether vs polyester chemistry of Bambu/Polymaker/eSUN/Siraya TPU (ask suppliers).</li>
+        <li>Full text of the Fashion &amp; Textiles 2024 “cushioning loss after ~45 km” finding — read before relying on similar geometry.</li>
+        <li>Wet-grip coefficients of printed TPU outsoles vs rubber; whether bonded rubber forefoot pads are mandatory for road use.</li>
+        <li>Current Australian pricing/stock for Klarity/PEBA/foaming TPU, structured-light scanners, and bureau MJF TPU quotes (upload STL for real prices).</li>
+      </ul></div>
+    </div>
+    <div class="foot">Compiled from 12 subagent research files + parent verification (Bambu/P3C/H3C/H2C/P2S/X2D line-up, QIDI Plus5, TAF Volumental, Zellerfeld, PEBA filament availability). Prices/specs are Dec 2026 snapshots; verify before purchase. This brief is research, not medical advice — see Orthotics tab for clinician-led exclusions.</div>
+  </section>
+</div>
+
+<script>
+const tabs = ['start','printers','materials','sole','scanning','software','uppers','printed','durability','products','usecases','orthotics','plan','sources'];
+function showTab(id){
+  tabs.forEach(t=>{
+    const p=document.getElementById('p-'+t); if(p) p.classList.toggle('on', t===id);
+    const b=document.querySelector('nav button[data-t="'+t+'"]'); if(b) b.classList.toggle('on', t===id);
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+  return false;
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+
+/* ---------- printer presets ---------- */
+const picks = {
+  single: {
+    title: 'QIDI Max4 (no Box) — cheapest fit-safe machine for US 9–12 (A$1,449; ~A$1,800–2,100 all-in)',
+    body: '390×390×340 mm, 370°C nozzle, 120°C bed, 65°C active chamber, direct drive. Fits a US 12 sole flat (~320–330 mm) with 60 mm+ to spare for brim/prime tower; fits US 9 easily. Change walls, infill pattern and density per zone for most of the cushion/stability map; print shanks, heel counters and inserts separately and bond/mechanically capture them (or pause at a horizontal boundary).<br><b>Caveats:</b> QIDI recommends 95A and warns &lt;85A quality suffers; single melt path — no soft multi-material in one job (foaming TPU still gives density variation from one spool). Pair with a 0.6 hardened nozzle, external dry feed and enclosure filtration.<br><b>First purchase for this size range.</b>'
+  },
+  dual: {
+    title: 'Prusa XL+ dual — independent dual extrusion that fits US 9–12 (US$2,980 dual; AU listings A$4,315–5,495)',
+    body: '360×360×360 mm, 2 independent direct-drive Nextruders (expandable to 5), 290°C nozzle, 120°C bed, open frame (optional enclosure). A US 12 outline (~330×130 mm) fits along an axis with ~20 mm margin and fits at 45° too (~337 mm box) — the fit-safe <b>two-material</b> route for the full 9–12 range. Good if you want an open ecosystem and repairability plus multi-material soles.<br><b>Caveats:</b> long inlet path may need the flex bypass — test 1.75 mm soft TPU feed before committing; 290°C limits some PA-CF grades; AU configuration/freight needs written confirmation.<br><b>CORE One+ INDX</b> (US$1,699–2,249, 4/8 passive tools) is cheaper but the standard CORE One bed (~250×220) cannot fit US 9+ soles flat; the CORE One L+ (~298×275×330) fits size 9 and is shipping after Feb 2027 — borderline for 12.'
+  },
+  all: {
+    title: 'Bambu Lab H3C Combo — best soft multi-material; fits US 9 to ~10.5, US 12 borderline (A$3,999 / US$2,499)',
+    body: '9-tool SwapTek toolchanger, 330×320×325 mm, 350°C nozzles, 120°C bed, 65°C active chamber, AMS 3H with 7 TPU bypass positions and 2 drying slots (up to 85°C), FlexFeed 1.75 + 2.85 mm, dedicated 2.85 mm TPU tool rated to 75A.<br><b>Fit:</b> a US 9–10.5 sole (290–305 mm outline) fits along X with margin. A US 12 sole (~320–330 mm outline) is at the bed edge: 330 mm hits the X limit with no clearance and a 45° rotation needs ~337 mm vs 320 mm Y — <b>verify the actual last outline in the slicer</b>; many size-12 lasts will need rotating/tweaking or a second larger printer.<br><b>Why it still appeals:</b> both shoes in one job, 75A + 95A + PA12-CF + PLA support, mixed nozzle sizes, near-zero purge. New Nov 2026 platform with limited long-term data and scarce 2.85 mm 75A supply in AU. If size 12 is a must-have in the same job, pair it with a Max4 for the largest pair, or choose XL+ 5T.'
+  },
+  value: {
+    title: 'Bambu Lab P3C Combo — great toolchanger, but 256 mm bed rules it out for US 9–12 soles (A$1,899 / US$1,149)',
+    body: '7-dock SwapTek toolchanger, 5 PrintTools, AMS 3P, 6 s swaps, low purge, 256×256×260 mm, 300°C/110°C, enclosed no heater, 2.85 mm TPU tool option to 75A. At 45° a sole with 110 mm width can be at most ~252 mm long in a 256 mm square — <b>a US 9 outer sole is ~290–300 mm</b>, so it cannot be printed flat in one piece.<br><b>Use it for:</b> uppers/cages, TPU-on-textile panels, coupons, insoles, smaller feet, compliance parts. <b>Do not buy it as the only printer</b> for this project unless you accept split-printed soles or a second large-bed machine. If you add a large single-material printer (Max4) anyway, P3C becomes an excellent companion for overlays and soft small parts.'
+  },
+  budget: {
+    title: 'Budget entry (~A$1k) — X2D (A$1,049) or Snapmaker U1 (A$1,299): uppers, coupons, smaller shoes only',
+    body: '<b>Bambu X2D:</b> 256×256×260, 65°C heated chamber, dual nozzle (left direct TPU, right Bowden PLA support) — same bed limit as P3C, so not a US 9+ sole machine.<br><b>Snapmaker U1:</b> 4-toolchanger, 270 mm cube, tested ≥90A, published shoe print (41 h 21 m, 704 g TPU+PLA) — still under the ~305 mm square needed for a US 9 sole.<br><b>Verdict:</b> good second/coupon/upper machines or for children’s/smaller shoes, but the cheapest full-length sole printer for this size range is the QIDI Max4 at A$1,449.'
+  },
+  diy: {
+    title: 'Open-source / DIY — Voron 2.4 350, RatRig V-Core 4.1 400, Sovol SV08 + StealthChanger/TapChanger/IDEX',
+    body: '350–400 mm class kits with independent direct-drive tools; 350 mm beds fit a US 12 sole (~330 mm) along an axis with ~20 mm clearance; 400 mm is comfortable. Short flexible paths possible; large beds. You must budget substantial engineering time for docks, XYZ offsets, tool-change macros, calibration and recovery (Klipper toolchanger plugin, slicer T0/T1 mapping, safe stop on missed pickup). Choose this only if you enjoy machine building as much as shoemaking.'
+  }
+};
+function showPick(k){
+  const p=picks[k]; const el=document.getElementById('printerPick');
+  if(!p||!el) return;
+  el.innerHTML='<h3>'+p.title+'</h3><p class="small">'+p.body+'</p>';
+  document.querySelectorAll('#printerPresets button').forEach(b=>b.classList.toggle('on', b.dataset.p===k));
+}
+document.querySelectorAll('#printerPresets button').forEach(b=>b.addEventListener('click',()=>showPick(b.dataset.p)));
+showPick('single');
+
+/* ---------- 600 km calculator ---------- */
+function calc(){
+  const d=+document.getElementById('c_dist').value||600;
+  const s=Math.max(0.2,+document.getElementById('c_step').value||0.75);
+  const cad=Math.max(30,+document.getElementById('c_cad').value||110);
+  const m=Math.max(30,+document.getElementById('c_mass').value||75);
+  const totalSteps=d*1000/s;
+  const cycles=totalSteps/2;
+  const hours=totalSteps/cad/60;
+  const bench=Math.ceil(cycles*1.2);
+  document.getElementById('o_cycles').textContent=Math.round(cycles).toLocaleString();
+  document.getElementById('o_steps').textContent=Math.round(totalSteps).toLocaleString();
+  document.getElementById('o_hours').textContent=hours.toFixed(1);
+  document.getElementById('o_bench').textContent=Math.round(bench/1000)+'k cycles';
+  document.getElementById('o_testh').textContent=(bench/7200).toFixed(1)+' h';
+  document.getElementById('o_walk').textContent=(m*9.81*1.2/1000).toFixed(2);
+  document.getElementById('o_run').textContent=(m*9.81*2.5/1000).toFixed(2);
+}
+['c_dist','c_step','c_cad','c_mass'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+function presetCalc(step,cad){document.getElementById('c_step').value=step;document.getElementById('c_cad').value=cad;calc();}
+calc();
+
+/* ---------- use-case picker ---------- */
+const USE=[
+ {id:'walk',name:'Walk / commute',heel:'26–34 mm',drop:'5–10 mm',mass:'260–340 g',life:'600 km',weights:'4-5-3-3-2',build:'Siped heel, forefoot grooves, durable engineered mesh + toe/heel overlays, removable contoured footbed. Pass: wet turn and stair grip, no heel slip at end of long walk.',notes:'Peak vertical ~1.1–1.5 BW. Moderate heel cushioning, flexible MTP line, 2–4 mm outward flare, broad siped rubber. Rocker onset 65–75%, tip lift 8–14 mm. This is the recommended first shoe: try 30/22 mm, 8 mm drop, <340 g (US M9).'},
+ {id:'stand',name:'Stand / older',heel:'20–28 mm',drop:'3–7 mm',mass:'240–320 g',life:'800 h',weights:'4-5-5-3-2',build:'Firm perimeter, broad heel, easy adjustable closure, low profile. Pass: no creep-induced lean after repeated 8 h shifts; slip-tested outsole; secure fastening (no loose slides).',notes:'For older users/falls: low broad firm platform, modest toe bevel, check turns/thresholds/stairs. Measure height recovery after shifts; standing adds sustained compression, heat, heel/forefoot pressure.'},
+ {id:'road',name:'Daily road',heel:'32–39 mm',drop:'6–10 mm',mass:'240–290 g',life:'600 km',weights:'4-4-3-3-4',build:'60–70% forefoot energy return, mild rocker, no plate; mesh upper; 2.5–3 mm rubber in wear zones; flexible forefoot. Pass: no bottoming or hot spots; heel hold late in long runs; swollen-foot fit.',notes:'Recommended second build: try 35/27 mm, <290 g. Mass budget: 290 g − 95 g upper/lines − 60 g rubber/adhesive = 135 g sole core (~22.5% solid in 500 cm³ at 1.2 g/cm³). Rocker onset 60–70%, tip lift 12–20 mm; 3–6 mm flare.'},
+ {id:'stability',name:'Stability road',heel:'33–38 mm',drop:'6–10 mm',mass:'270–320 g',life:'600 km',weights:'4-5-3-2-3',build:'55–65% ER, broad waist, asymmetric flares, no plate. Compare neutral under fatigue; avoid automatic hard medial post from static arch scan. Pass: containment under asymmetric loads without a rigid medial ridge.',notes:'Flat feet may load medial midfoot more — trial broad low arch contact in 1–2 mm steps. Pronation has only small association with shin splints; keep comfortable motion.'},
+ {id:'long',name:'Long run',heel:'35–40 mm',drop:'6–10 mm',mass:'250–310 g',life:'600 km',weights:'5-4-4-2-3',build:'60–72% ER, gradual rocker, no plate; roomy toe box, great heel hold when foot swells. Pass: no late-run hotspots, no toe impact downhill, stable after 2 h.',notes:'Fit clearance 13–16 mm length (14–18 mm for descents), 2–4 mm width. Place rubber at actual strike map wear zones; rocker 60–70%.'},
+ {id:'tempo',name:'Tempo / 5–10 km',heel:'28–37 mm',drop:'4–9 mm',mass:'190–245 g',life:'400 km',weights:'3-3-4-4-5',build:'68–78% ER, quick rollover, optional nylon plate tested vs unplated. Pass: fast corners and toe-off; no plate edge pressure.',notes:'First compare same upper + rocker with no insert vs replaceable nylon plate; keep lighter/more flexible if stiffer brings no repeatable benefit. Carbon plate saves ~4% metabolic energy in one prototype, but cutting the Vaporfly plate didn’t change economy significantly.'},
+ {id:'race',name:'Half / marathon race',heel:'35–39 mm',drop:'5–9 mm',mass:'190–240 g',life:'250 km performance, 600 km structure',weights:'5-3-4-2-5',build:'72–80% ER, strong rocker, optional composite plate, PEBA forefoot core. Pass: pace trial after long effort; race-rule stack ≤40 mm (World Athletics Apr 2026) if entering ranked competitions.',notes:'Reject a small early speed gain if heel hold, toe space or stability deteriorates after 2 hours. PEBA economy advantage can disappear by 450 km — race performance and structural life are separate gates.'},
+ {id:'trail',name:'Rocky trail',heel:'26–33 mm',drop:'4–8 mm',mass:'260–330 g',life:'600 km',weights:'4-4-5-3-3',build:'3–4.5 mm broad sticky lugs, forefoot rock shield (0.8–1.5 mm segmented nylon), toe rand, wraparound abrasion rand, gusseted tongue. Pass: wet slab traction, point-load protection, no nail strikes on descents.',notes:'Downhill −9° running raises impact peaks +54% and braking +73%. Deepen lugs for mud; test lug tear and remaining height; use a heel brake and drain mesh.'},
+ {id:'court',name:'Basketball / tennis / squash',heel:'18–32 mm',drop:'4–10 mm',mass:'270–425 g',life:'120 h',weights:'4-5-5-3-2',build:'Lateral outrigger 4–8 mm, shank, radial or herringbone non-marking rubber with pivot zone, firm heel cup/wall, upper cage anchored from lace rows to sole. Pass: 90° cut containment, landing stability, drag guard (tennis), deep lunge (squash).',notes:'Court landings average 4.2–4.6 BW across sex groups — don’t apply all to one foot; cuts add lateral impulse/rotation. Target torsional resistance ~16–20 N·m on same fixture (Sabrina 3 17.9, Metcon 10 16.6). Test dusty courts.'},
+ {id:'gym',name:'CrossFit / HIIT',heel:'18–25 mm',drop:'3–7 mm',mass:'280–350 g',life:'200 h',weights:'3-5-4-3-3',build:'Flat rigid heel (optional firm plate/TPU wedge), flexible toe, rope wrap, stable base. Pass: loaded squat stability without heel compression; repeated hops cushioning; rope abrasion.',notes:'Don’t use a high soft road platform for cuts or loaded lifts. Keep forefoot flexible for push-ups/double-unders; reinforce high-friction rope zone.'},
+ {id:'cycling',name:'Cycling (road/gravel/commute)',heel:'Retain donor stack/pitch',drop:'Donor pitch',mass:'230–280 / 260–340 / 320–420 g',life:'500 h',weights:'1-5-1-1-5 / 1-5-4-2-3 / 3-4-4-4-2',build:'Retain commercial cleat chassis, inserts, fasteners; round toe, secure heel, micro-adjustable closure, thin pressure-spreading footbed. Pass: no interference/bolt movement/sole cracking; unchanged release; comfortable after 500 h.',notes:'At 250 W/90 rpm/170 mm cranks mean tangential force ~156 N; seated 400 W stiffer carbon shoes showed +18% peak forefoot pressure. Never rely on printed threads in flexible TPU. Vent road shoes, toe-protect gravel, shield commuter vents.'}
+];
+let activeUse='walk';
+function renderUse(){
+  const u=USE.find(x=>x.id===activeUse);
+  document.getElementById('useBtns').innerHTML=USE.map(x=>'<button class="'+(x.id===activeUse?'on':'')+'" data-u="'+x.id+'">'+x.name+'</button>').join('');
+  document.querySelectorAll('#useBtns button').forEach(b=>b.addEventListener('click',()=>{activeUse=b.dataset.u;renderUse();}));
+  document.getElementById('useCard').innerHTML='<h3>'+u.name+'</h3>'+
+   '<div class="kpis" style="margin-top:6px"><div class="card"><div class="kpi-label">Heel stack</div><div class="kpi" style="font-size:1.15rem">'+u.heel+'</div></div><div class="card"><div class="kpi-label">Drop</div><div class="kpi" style="font-size:1.15rem">'+u.drop+'</div></div><div class="card"><div class="kpi-label">Mass / shoe</div><div class="kpi" style="font-size:1.15rem">'+u.mass+'</div></div><div class="card"><div class="kpi-label">Life test</div><div class="kpi" style="font-size:1.15rem">'+u.life+'</div></div><div class="card"><div class="kpi-label">Score weights</div><div class="kpi" style="font-size:1.15rem">'+u.weights+'</div></div></div>'+
+   '<p class="small"><b>Essential build &amp; pass check:</b> '+u.build+'</p><p class="small muted"><b>Notes:</b> '+u.notes+'</p>';
+}
+renderUse();
+
+/* ---------- checklist persistence ---------- */
+try{
+  document.querySelectorAll('#tracklist input[type=checkbox]').forEach(cb=>{
+    const k='shoemaker-pro-max-chk-'+cb.dataset.k;
+    try{ if(localStorage.getItem(k)==='1') cb.checked=true; }catch(e){}
+    cb.addEventListener('change',()=>{ try{ localStorage.setItem(k, cb.checked?'1':'0'); }catch(e){} });
+  });
+}catch(e){}
+</script>
+</body>
+</html>
