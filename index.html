@@ -106,6 +106,7 @@
     <button data-t="software">CAD / FEA</button>
     <button data-t="uppers">Uppers &amp; knitting</button>
     <button data-t="printed">Printed uppers / non-planar</button>
+    <button data-t="moulds">Moulds &amp; hybrids</button>
     <button data-t="durability">Durability &amp; testing</button>
     <button data-t="products">Market &amp; ecosystem</button>
     <button data-t="usecases">Use-case picker</button>
@@ -121,7 +122,7 @@
 
     <div class="grid">
       <div class="card"><h4>1 · Most zoning is geometry, not material count</h4><p>One TPU (90–95A) with zone-specific gyroid/TPMS density, walls and thickness gets most of the cushion/stability map. Add materials second: 75–85A or foaming TPU comfort zones, PEBA in the forefoot, PA12-CF shank, rubber tread. Buy a second extruder only after a single-TPU test sole survives 100 km.</p></div>
-      <div class="card"><h4>2 · Printer choice hinges on bed size + soft TPU</h4><p>For a <b>US/AUS 9 to largest 12</b> sole (~290–300 mm and ~320–330 mm outer length) the 256 mm beds (Bambu P3C/X2D, Prusa CORE One) <b>cannot print a one-piece sole flat</b> — even US 9 needs ~305 mm square. Fit-safe options: <b>QIDI Max4</b> (A$1,449, 390 mm, single-nozzle TPU ≥95A), <b>Prusa XL+ dual</b> (360 mm, independent dual extrusion), or <b>Bambu H3C</b> (330 mm, best soft multi-material, fits US 9 to ~10.5; verify US 12). AMS/CFS/QIDI Box changers cannot feed cushion-grade TPU; true multi-hardness needs a toolchanger with a dedicated 2.85 mm flex tool. <b>AMS is for rigid parts, PLA support and colour.</b></p></div>
+      <div class="card"><h4>2 · Printer choice hinges on bed size + soft TPU</h4><p>For a <b>US/AUS 9 to largest 12</b> sole (~290–300 mm and ~320–330 mm outer length) <b>rotate the sole ~45° in the slicer</b>: a tapered sole needs only ~230–240 mm (US 9) or ~263–274 mm (US 12) square, not the rectangular bound. So 256 mm beds (Bambu P3C/X2D) fit a US 9 tightly but <b>not US 12</b>; 270 mm (U1) fits US 9 only; <b>Bambu H3C</b> (330×320) fits US 9–12 diagonally; <b>Prusa XL+ dual</b> (360 mm) and <b>QIDI Max4</b> (390 mm) fit flat. AMS/CFS/QIDI Box changers cannot feed cushion-grade TPU; true multi-hardness needs a toolchanger with a dedicated 2.85 mm flex tool. <b>AMS is for rigid parts, PLA support and colour.</b></p></div>
       <div class="card"><h4>3 · 600 km is unproven — engineer for serviceability</h4><p>No controlled public evidence shows a printed sole matching EVA/rubber for 600 km. Make the <b>outsole and insole replaceable</b>; let the printed midsole set the life. Plan for ≥300k running-equivalent cycles on coupons, wet-grip testing, and a logged 600 km wear trial against a commercial control. Report “distance to first repair” separately from “service life”.</p></div>
       <div class="card"><h4>4 · Keep the sole in one polymer family</h4><p>TPU grades (60A → 75D) fuse to each other like one part. TPU bonds <b>weakly</b> to PLA/PETG (use PLA as support interface, not structure). Foaming TPU and PEBA give density/rebound variation; CF/GF fill belongs in rigid heel counters/shanks, never in flex zones. Prefer <b>polyether TPU</b> for sweat/wet life.</p></div>
       <div class="card"><h4>5 · Measure before designing</h4><p>The Athlete’s Foot AU uses a <b>Volumental “MyFit 3D”</b> scanner (free; no pressure data) — ask for the STL files and measurement sheet. Add callipers, seated + standing captures, and a clinic or commercial in-shoe pressure session. DIY sensors (Velostat/FSR) are relative-only; don’t treat them as a safety check.</p></div>
@@ -214,28 +215,29 @@
 
     <div class="card" style="margin:12px 0">
       <h3>Fit envelope for this build: AUS/US men’s 9 → largest size 12</h3>
-      <p class="small">Estimates for an adult walking/running last with 12–16 mm length allowance, 2–4 mm width ease, cupsole rim and normal flare. <b>Confirm in the slicer with the real last outline before buying a printer.</b> US/AUS 9 ≈ EU 42.5–43, Mondopoint ~270 mm; US/AUS 12 ≈ EU 46.5, Mondopoint ~295 mm. At 270 mm foot length, 5th–95th percentile forefoot width is 94–110 mm (mean 102 mm).</p>
+      <p class="small">Estimates for an adult walking/running last with 12–16 mm length allowance, 2–4 mm width ease, cupsole rim and normal flare. <b>A tapered sole fits far better diagonally</b> — rotate it ~45° in the slicer so its long axis lies along the bed diagonal. Bed fit below is computed on realistic tapered/rounded sole outlines (not a rectangular bounding box) and stress-tested with a rounded “stadium” sole. <b>Always check the actual last outline plus brim, prime tower and exclusion zones in the slicer.</b> US/AUS 9 ≈ EU 42.5–43, Mondopoint ~270 mm; US/AUS 12 ≈ EU 46.5, Mondopoint ~295 mm. At 270 mm foot length, 5th–95th percentile forefoot width is 94–110 mm (mean 102 mm).</p>
       <div class="tw"><table>
-        <tr><th>Size</th><th>Foot length (MP)</th><th>Internal length (+ fit)</th><th>Outer sole footprint, incl. rim/flare (est.)</th><th>45° bounding square (no clearance)</th><th>Minimum square bed for one-piece flat print (~+10 mm clearance)</th></tr>
-        <tr><td><b>US/AUS 9</b></td><td>~270 mm</td><td>283–285 mm</td><td><b>~290–300 × 110–118 mm</b></td><td>~290–296 mm</td><td><b>~305 mm</b></td></tr>
-        <tr><td><b>US/AUS 12 (largest)</b></td><td>~295 mm</td><td>309–313 mm</td><td><b>~320–330 × 122–132 mm</b></td><td>~327–337 mm</td><td><b>~340 mm</b></td></tr>
+        <tr><th>Size</th><th>Foot length (MP)</th><th>Internal length (+ fit)</th><th>Outer sole footprint, incl. rim/flare (est.)</th><th>Min. square bed when rotated ~45° (tapered outline)</th><th>Min. bed when placed flat (axis-aligned)</th></tr>
+        <tr><td><b>US/AUS 9</b></td><td>~270 mm</td><td>283–285 mm</td><td><b>~290–300 × 110–118 mm</b></td><td><b>~230–247 mm</b> (typical sole ~230–239; rounded stadium up to ~247)</td><td>~300 mm</td></tr>
+        <tr><td><b>US/AUS 12 (largest)</b></td><td>~295 mm</td><td>309–313 mm</td><td><b>~320–330 × 122–132 mm</b></td><td><b>~263–274 mm</b> (typical ~263–266; rounded stadium ~272)</td><td>~330 mm</td></tr>
       </table></div>
       <div class="tw"><table>
-        <tr><th>Printer bed</th><th>US 9 sole, flat</th><th>US 12 sole, flat</th><th>Verdict for this project</th></tr>
-        <tr><td>256 mm class: Bambu P3C, X2D; Prusa CORE One (250×220)</td><td><span class="pill p-bad">No</span> max ~252 mm at 45° with 110 mm width</td><td><span class="pill p-bad">No</span></td><td>Coupons, uppers, small parts only — <b>cannot print a one-piece US 9+ sole</b></td></tr>
-        <tr><td>270 mm: Snapmaker U1</td><td><span class="pill p-bad">No</span> (~296 &gt; 270)</td><td><span class="pill p-bad">No</span></td><td>Budget toolchanger for parts/smaller feet only</td></tr>
-        <tr><td>300–320 mm: K2 Pro (300³), QIDI Plus5 (320×320), H2D (325×320), H2C / H3C (330×320), A2L (330×320)</td><td><span class="pill p-good">Yes</span> (10–25 mm spare)</td><td><span class="pill p-mid">No / borderline</span> a 330 mm outline wants ~340 mm at 45°; H3C’s 330×320 is at the edge for a 320–325 mm outline</td><td>Fine for US 9–~10.5. For US 12 check the exact outline in the slicer; don’t assume H3C fits the largest pair</td></tr>
-        <tr><td>350–360 mm: K2 Plus / S1 Max (350³), Prusa XL+ dual (360³)</td><td><span class="pill p-good">Yes</span></td><td><span class="pill p-good">Yes</span> 330 + clearance fits; 45° box ~337 &lt; 350</td><td>Fit-safe for US 9–12. XL+ dual is the fit-safe two-material option</td></tr>
-        <tr><td>390 mm: QIDI Max4 (390×390×340)</td><td><span class="pill p-good">Yes</span></td><td><span class="pill p-good">Yes</span> generous margin</td><td>Cheapest fit-safe single-material machine for the whole 9–12 range</td></tr>
+        <tr><th>Printer bed</th><th>US 9 sole, rotated ~45°</th><th>US 12 sole, rotated ~45°</th><th>Verdict for this project</th></tr>
+        <tr><td>250×220: Prusa CORE One (non-L)</td><td><span class="pill p-mid">No</span> short side 220 &lt; ~230–240 needed</td><td><span class="pill p-bad">No</span></td><td>Too narrow even diagonally</td></tr>
+        <tr><td>256×256: Bambu P3C, X2D</td><td><span class="pill p-good">Yes, tight</span> ~230–247 fits 256 → ~5–13 mm/side margin; check brim + prime tower</td><td><span class="pill p-bad">No</span> needs ~263–274 &gt; 256</td><td><b>US 9 only</b> (diagonally, tight); not the US 12 machine</td></tr>
+        <tr><td>270×270: Snapmaker U1</td><td><span class="pill p-good">Yes</span> ~12–20 mm/side spare</td><td><span class="pill p-mid">No / too tight</span> ~263–274 leaves 0–7 mm total — not enough for brim/clearance</td><td>US 9 yes; don’t plan US 12 on it</td></tr>
+        <tr><td>300–330 mm: K2 Pro (300³), QIDI Plus5 (320×320), H2D (325×320), H3C / H2C (330×320), A2L (330×320)</td><td><span class="pill p-good">Yes</span></td><td><span class="pill p-good">Yes</span> rotated ~45°: ~263–274 mm square leaves ~25–55 mm total spare (300 mm K2 Pro is tightest at ~26–37 mm)</td><td><b>H3C fits US 9–12</b> one-piece diagonally. On H3C/H2C/A2L a typical 320 mm outline also fits flat along the 330 mm X axis</td></tr>
+        <tr><td>350–360 mm: K2 Plus / S1 Max (350³), Prusa XL+ dual (360³)</td><td><span class="pill p-good">Yes</span></td><td><span class="pill p-good">Yes</span> fits flat along an axis with ~20+ mm margin; diagonal roomy</td><td>Fit-safe for US 9–12. XL+ dual is the fit-safe two-material option</td></tr>
+        <tr><td>390 mm: QIDI Max4 (390×390×340)</td><td><span class="pill p-good">Yes</span></td><td><span class="pill p-good">Yes</span> generous flat fit</td><td>Cheapest fit-safe single-material machine for the whole range</td></tr>
       </table></div>
-      <p class="small muted"><b>Consequence for the shortlist:</b> the P3C (A$1,899) is great value but its 256 mm bed <b>rules it out as the sole printer</b> for US 9–12 one-piece soles. For this size range the shortlist is <b>QIDI Max4</b> (A$1,449, single-material value, fits all sizes), <b>Prusa XL+ dual</b> (fits all sizes, independent dual extrusion), or <b>Bambu H3C</b> (best soft multi-material, fits US 9 to ~10.5; verify US 12). A Max4 + H3C pairing covers both extremes; alternatively split-print a sole with a bonded/interlocked midfoot seam, which is not preferred because the join sits in the flex zone.</p>
+      <p class="small muted"><b>Shortlist consequence (diagonal correction):</b> P3C/X2D (256 mm) <b>can</b> print a US 9 tapered sole diagonally, but with only ~5–13 mm/side — verify your actual outline with brim and prime tower, and accept that US 12 needs another machine. <b>Bambu H3C</b> (330×320) fits the whole 9–12 range diagonally, so it is the single-machine soft-multi-material pick; <b>Prusa XL+ dual</b> (360 mm) fits all sizes flat and is the independent-dual alternative; <b>QIDI Max4</b> (390 mm, single material) is the cheapest fit-safe single-material choice. Rotating ~45° in the XY plane keeps layers flat, so strength/anisotropy are unchanged — this is not a Z tilt.</p>
     </div>
     <div class="btns" id="printerPresets">
-      <button class="on" data-p="single">QIDI Max4 — fits US 9–12, single-material</button>
-      <button data-p="dual">Prusa XL+ dual — fits US 12, 2 materials</button>
-      <button data-p="all">Bambu H3C — soft multi-material (size 9–10.5)</button>
-      <button data-p="value">Bambu P3C — uppers/coupons only (256 mm)</button>
-      <button data-p="budget">Budget entry (~A$1k) — parts / smaller shoes</button>
+      <button class="on" data-p="all">Bambu H3C — fits US 9–12 diagonally, soft multi-material</button>
+      <button data-p="dual">Prusa XL+ dual — fits US 12 flat, 2 materials</button>
+      <button data-p="single">QIDI Max4 — fits US 9–12 flat, single-material value</button>
+      <button data-p="value">Bambu P3C — US 9 only diagonally (tight), not US 12</button>
+      <button data-p="budget">Budget entry (~A$1k) — US 9 only, add-ons</button>
       <button data-p="diy">Open-source / DIY (350–400 mm)</button>
     </div>
     <div class="card" id="printerPick"></div>
@@ -243,17 +245,17 @@
     <h3>Comparison matrix (Dec 2026 snapshots)</h3>
     <div class="tw"><table>
       <tr><th>Printer / config</th><th>Price (AUD / USD)</th><th>Build volume &amp; temps</th><th>Multi-material method</th><th>Soft TPU verdict</th><th>Best for</th></tr>
-      <tr><td><b>Bambu Lab P3C</b> Combo</td><td>A$1,899 · US$1,149 (Combo)</td><td>256×256×260 · 300°C nozzle / 110°C bed · enclosed, no heater</td><td>SwapTek toolchanger: 7 docks, 5 PrintTools incl., AMS 3P, 6 s swaps</td><td><span class="pill p-good">Good</span> 2 open docks accept a 2.85 mm TPU tool rated to 75A (extra cost). Very little purge.</td><td><b>Ruled out for US 9–12 one-piece soles</b> (max ~252 mm at 45°). Great for uppers, coupons, smaller feet, companion parts.</td></tr>
-      <tr><td><b>Bambu Lab H3C</b> Combo</td><td>A$3,999 · US$2,499</td><td>330×320×325 · 350°C / 120°C / 65°C active chamber</td><td>SwapTek: 9 tools, AMS 3H (7 TPU bypass positions, 2 drying slots)</td><td><span class="pill p-good">Best</span> FlexFeed takes 1.75 and 2.85 mm; 75A tool; independent heated paths.</td><td>Best soft multi-material: fits US 9–~10.5 with margin; US 12 (320–330 mm outline) is <b>borderline — verify in slicer</b>.</td></tr>
-      <tr><td><b>QIDI Max4</b> (no Box)</td><td>A$1,449 · US$1,049 sale · ~A$1,800–2,100 all-in</td><td>390×390×340 · 370°C / 120°C / 65°C active</td><td>Single direct-drive nozzle; pause-at-layer or separate components</td><td><span class="pill p-mid">Limited</span> QIDI recommends 95A, warns <85A quality suffers. External dry feed + low drag helps.</td><td><b>Cheapest fit-safe machine for US 9–12</b> (390 mm bed). Single material; learn geometry zoning first.</td></tr>
-      <tr><td><b>QIDI Plus5</b></td><td>A$1,009 · US$699 (Combo US$899)</td><td>320×320×300 · 370°C / 120°C / 65°C</td><td>Single direct drive; optional QIDI Box up to 16 colours</td><td><span class="pill p-mid">Limited</span> 95A recommended; <85A affected. Box excludes generic TPU/95A/TPE and reviewers rate it weakly.</td><td>Fits US 9; US 12 does not (320 mm &lt; ~330–340 needed). Value enclosed single-material for size ≤~10.</td></tr>
-      <tr><td><b>Bambu Lab H2D</b></td><td>~A$2,499–3,100 · US$1,449–1,549</td><td>325×320×325 single / 300×320×325 dual · 350°C / 65°C</td><td>2 nozzles (left direct, right Bowden for support) + AMS 2 Pro</td><td><span class="pill p-mid">Partial</span> 85A/90A manual load, right nozzle only; 95A HF on left (>=90A). H2D-only high-flow TPU kit.</td><td>Fits US 9; US 12 doesn’t fit (325×320). Two-material jobs up to ~US 10.</td></tr>
-      <tr><td><b>Bambu Lab H2C</b></td><td>A$3,399–3,699 · US$1,999–2,199</td><td>330×320×320 · 350°C / 65°C</td><td>Vortek: 6 swappable hotends + main nozzle</td><td><span class="pill p-mid">Partial</span> 85A unsupported on Vortek; relies on AMS refeed for swaps. H3C supersedes it here.</td><td>Shared printers / nozzle-size changes. Same 330×320 bed as H3C: borderline for US 12.</td></tr>
-      <tr><td><b>Bambu Lab X2D</b></td><td>A$1,049 · US$599–649</td><td>256×256×260 · 300°C / 120°C / 65°C</td><td>Dual nozzle: left direct (TPU), right Bowden (support/2nd colour)</td><td><span class="pill p-good">OK</span> Primary nozzle takes TPU; auxiliary prints PLA supports.</td><td>Coupons, uppers, sandals, smaller feet — cannot fit a US 9+ sole flat (256 mm).</td></tr>
-      <tr><td><b>Prusa XL+ dual</b></td><td>US$2,980 dual · US$3,899 five · AU listings A$4,315–5,495</td><td>360×360×360 · 290°C / 120°C · open (enclosure optional)</td><td>Independent Nextruders (2 or 5 toolheads)</td><td><span class="pill p-good">Good</span> dual direct drive; long inlet path may need flex bypass; 1.75 mm flex must pass feed trial.</td><td><b>Independent dual extrusion that fits US 9–12</b> (360 mm bed). 290°C limit restricts some PA-CF.</td></tr>
-      <tr><td><b>Prusa CORE One+ INDX</b></td><td>US$1,699–2,249 (4/8 tools) · CORE One L+ later</td><td>~250×220×270 (L+ 298×275×330, after Feb 2027)</td><td>Bondtech INDX passive toolchanger (4 or 8 tools)</td><td><span class="pill p-mid">Check</span> good direct drive; verify soft-TPU tool support. Kit lists TPU.</td><td>CORE One bed ~250×220 can’t fit US 9+ soles; L+ (298×275×330, after Feb 2027) fits size 9, borderline 12.</td></tr>
-      <tr><td><b>Snapmaker U1</b></td><td>A$1,299 (JB Hi-Fi) · US$999</td><td>270×270×270 · enclosed</td><td>4 toolheads</td><td><span class="pill p-mid">90A+</span> tested ≥90A; <90A still being evaluated.</td><td>Proven shoe print (41 h 21 m, 704 g), but 270 mm bed can’t fit a US 9+ sole flat — parts/smaller feet only.</td></tr>
-      <tr><td><b>Creality K2 Plus / Pro</b>, <b>Anycubic Kobra S1 Max</b></td><td>K2 Plus A$1,699 bare / A$1,899 combo · K2 Pro A$949 · S1 Max ~A$1,386</td><td>K2 Plus 350³ / 350°C / 120°C / 60°C · Pro 300³ · S1 Max 350³ / 65°C</td><td>Single nozzle + CFS / ACE multi-filament</td><td><span class="pill p-bad">Not for soft</span> TPU must feed externally; CFS/ACE exclude <90–95A. Fine for rigid parts, supports, 95A HF.</td><td>K2 Plus / S1 Max (350 mm) fit US 9–12 single-material; K2 Pro (300 mm) size 9 only. Not multi-hardness soles.</td></tr>
+      <tr><td><b>Bambu Lab P3C</b> Combo</td><td>A$1,899 · US$1,149 (Combo)</td><td>256×256×260 · 300°C nozzle / 110°C bed · enclosed, no heater</td><td>SwapTek toolchanger: 7 docks, 5 PrintTools incl., AMS 3P, 6 s swaps</td><td><span class="pill p-good">Good</span> 2 open docks accept a 2.85 mm TPU tool rated to 75A (extra cost). Very little purge.</td><td>US 9 sole fits <b>diagonally, tight</b> (~230–240 mm square in 256 mm; verify brim + prime tower). <b>Not US 12</b> (~263–274 needed). Great for uppers/coupons too.</td></tr>
+      <tr><td><b>Bambu Lab H3C</b> Combo</td><td>A$3,999 · US$2,499</td><td>330×320×325 · 350°C / 120°C / 65°C active chamber</td><td>SwapTek: 9 tools, AMS 3H (7 TPU bypass positions, 2 drying slots)</td><td><span class="pill p-good">Best</span> FlexFeed takes 1.75 and 2.85 mm; 75A tool; independent heated paths.</td><td>Best soft multi-material: <b>fits US 9–12 diagonally</b> (~263–274 mm square in 330×320).</td></tr>
+      <tr><td><b>QIDI Max4</b> (no Box)</td><td>A$1,449 · US$1,049 sale · ~A$1,800–2,100 all-in</td><td>390×390×340 · 370°C / 120°C / 65°C active</td><td>Single direct-drive nozzle; pause-at-layer or separate components</td><td><span class="pill p-mid">Limited</span> QIDI recommends 95A, warns <85A quality suffers. External dry feed + low drag helps.</td><td><b>Cheapest fit-safe machine for US 9–12</b> (390 mm bed) — fits flat, no diagonal needed. Single material; learn geometry zoning first.</td></tr>
+      <tr><td><b>QIDI Plus5</b></td><td>A$1,009 · US$699 (Combo US$899)</td><td>320×320×300 · 370°C / 120°C / 65°C</td><td>Single direct drive; optional QIDI Box up to 16 colours</td><td><span class="pill p-mid">Limited</span> 95A recommended; <85A affected. Box excludes generic TPU/95A/TPE and reviewers rate it weakly.</td><td>Fits US 9–12 <b>diagonally</b> (320×320 bed; ~25–55 mm spare); flat only for US 9. Single material.</td></tr>
+      <tr><td><b>Bambu Lab H2D</b></td><td>~A$2,499–3,100 · US$1,449–1,549</td><td>325×320×325 single / 300×320×325 dual · 350°C / 65°C</td><td>2 nozzles (left direct, right Bowden for support) + AMS 2 Pro</td><td><span class="pill p-mid">Partial</span> 85A/90A manual load, right nozzle only; 95A HF on left (>=90A). H2D-only high-flow TPU kit.</td><td>Fits US 9–12 <b>diagonally</b> (325×320); typical 320 mm outline just fits flat along X. Two-material jobs.</td></tr>
+      <tr><td><b>Bambu Lab H2C</b></td><td>A$3,399–3,699 · US$1,999–2,199</td><td>330×320×320 · 350°C / 65°C</td><td>Vortek: 6 swappable hotends + main nozzle</td><td><span class="pill p-mid">Partial</span> 85A unsupported on Vortek; relies on AMS refeed for swaps. H3C supersedes it here.</td><td>Same 330×320 bed as H3C: fits US 9–12 diagonally; but H3C supersedes it for soft TPU.</td></tr>
+      <tr><td><b>Bambu Lab X2D</b></td><td>A$1,049 · US$599–649</td><td>256×256×260 · 300°C / 120°C / 65°C</td><td>Dual nozzle: left direct (TPU), right Bowden (support/2nd colour)</td><td><span class="pill p-good">OK</span> Primary nozzle takes TPU; auxiliary prints PLA supports.</td><td>Fits a tapered US 9 <b>diagonally, tight</b> (256 mm); not US 12. Good budget coupon/upper machine too.</td></tr>
+      <tr><td><b>Prusa XL+ dual</b></td><td>US$2,980 dual · US$3,899 five · AU listings A$4,315–5,495</td><td>360×360×360 · 290°C / 120°C · open (enclosure optional)</td><td>Independent Nextruders (2 or 5 toolheads)</td><td><span class="pill p-good">Good</span> dual direct drive; long inlet path may need flex bypass; 1.75 mm flex must pass feed trial.</td><td><b>Independent dual extrusion that fits US 9–12 flat</b> (360 mm bed). 290°C limit restricts some PA-CF.</td></tr>
+      <tr><td><b>Prusa CORE One+ INDX</b></td><td>US$1,699–2,249 (4/8 tools) · CORE One L+ later</td><td>~250×220×270 (L+ 298×275×330, after Feb 2027)</td><td>Bondtech INDX passive toolchanger (4 or 8 tools)</td><td><span class="pill p-mid">Check</span> good direct drive; verify soft-TPU tool support. Kit lists TPU.</td><td>CORE One bed 250×220 is too narrow even diagonally; L+ (298×275×330, after Feb 2027) fits US 9–12 diagonally.</td></tr>
+      <tr><td><b>Snapmaker U1</b></td><td>A$1,299 (JB Hi-Fi) · US$999</td><td>270×270×270 · enclosed</td><td>4 toolheads</td><td><span class="pill p-mid">90A+</span> tested ≥90A; <90A still being evaluated.</td><td>Proven shoe print (41 h 21 m, 704 g); 270 mm bed fits US 9 diagonally (~12–20 mm/side), US 12 too tight.</td></tr>
+      <tr><td><b>Creality K2 Plus / Pro</b>, <b>Anycubic Kobra S1 Max</b></td><td>K2 Plus A$1,699 bare / A$1,899 combo · K2 Pro A$949 · S1 Max ~A$1,386</td><td>K2 Plus 350³ / 350°C / 120°C / 60°C · Pro 300³ · S1 Max 350³ / 65°C</td><td>Single nozzle + CFS / ACE multi-filament</td><td><span class="pill p-bad">Not for soft</span> TPU must feed externally; CFS/ACE exclude <90–95A. Fine for rigid parts, supports, 95A HF.</td><td>K2 Plus / S1 Max (350 mm) fit US 9–12 flat; K2 Pro (300³) fits US 12 diagonally (~26–37 mm spare). Single-material only.</td></tr>
       <tr><td><b>Voron 2.4 / RatRig V-Core 4.1 / Sovol SV08</b> + toolchanger</td><td>Kit-dependent (SV08 base US$529 + conversion)</td><td>350–400 mm class</td><td>StealthChanger / TapChanger / IDEX</td><td><span class="pill p-mid">Build skill</span> short direct paths possible; budget engineering time for docks, offsets, recovery.</td><td>350–400 mm beds fit US 12; toolchanger builds allow multi-material; long tuning tail.</td></tr>
     </table></div>
 
@@ -1051,12 +1053,12 @@
       <tr><td>11</td><td>Repair/replace</td><td>New outsole, insole top cover, laces; rebond pads; inspect lattice</td><td>Repaired shoe passes stage 9 again</td></tr>
     </table></div>
 
-    <h3>Budget tiers (AUD) — calibrated for US/AUS 9 → largest 12</h3>
+    <h3>Budget tiers (AUD) — calibrated for US/AUS 9 → largest 12 (diagonal-aware)</h3>
     <div class="grid">
-      <div class="card"><h4>~A$2,000 · learn the loop (fits US 9–12)</h4><p class="small"><b>QIDI Max4 (A$1,449)</b> + dryer, 3× TPU 95A + 1× TPU 85A + PLA, Shore A durometer (~A$200), callipers, free store scan, Fusion/Orca, contact cement + primer, P2 mask, gloves, glasses, 0.6 hardened nozzle.<br><b>Unlocks:</b> single-TPU soles for the whole size range, zoned by geometry, PLA supports, coupon testing, sandals/slides, donor resole. Add scanner at the A$3k tier.</p></div>
-      <div class="card"><h4>~A$3,000 · fit + data</h4><p class="small"><b>QIDI Max4 (A$1,449)</b> + Revopoint POP 3 Plus scanner (~A$850) or clinic pressure session + PAHT-CF + foaming TPU + filtration/exhaust + DIY compression/fatigue rig (A$300–600).<br><b>Unlocks:</b> own scans, 2-material density via foaming TPU, separate PA-CF shank/counters, repeatable stiffness/fatigue data. (A P3C+Max4 combo is ~A$3.4k and adds toolchanger multi-material for smaller parts, but not needed to start.)</p></div>
-      <div class="card"><h4>~A$6,000 · multi-material that fits up to 12</h4><p class="small"><b>Prusa XL+ dual (~A$4,315–5,000)</b> + metro/Revopoint-class scanner, used walking-foot/post-bed sewing machine, heat press + TPU hot-melt film, lasting tools, vacuum-bag sole press. <b>Alternative:</b> Bambu H3C (A$3,999) if your size 12 last outline verifies ≤~315 mm on the 330×320 bed (or you accept printing the largest pair on the Max4).<br><b>Unlocks:</b> US 9–12 soles with independent dual extrusion, CF plates, cut-and-sew/strobel uppers, cupsole assembly.</p></div>
-      <div class="card"><h4>~A$10,000 · data-driven two-machine shop</h4><p class="small">Add <b>Max4 + H3C</b> pairing (or XL+ 5T), Moticon OpenGo (~A$2,700+), ventilated workshop extraction, post-bed machine, 2–3 Hz cycling rig + ball-drop camera, bureau MJF TPU midsole benchmark.<br><b>Beyond:</b> Kniterate (now ~$26k) / used industrial flat knitter; MJF/SLS runs for small batches; knit uppers.</p></div>
+      <div class="card"><h4>~A$1,500 · US 9 only on a budget</h4><p class="small">Bambu X2D (A$1,049) or Snapmaker U1 (A$1,299), standalone dryer, TPU 95A + 85A + PLA, Shore A durometer (~A$200), callipers, free store scan, Fusion/Orca, contact cement + primer, P2 mask, gloves, glasses.<br><b>Unlocks:</b> US 9 soles rotated ~45° (X2D tight, U1 roomier), geometry zoning, PLA supports, coupons, sandals/slides. <b>Not US 12.</b></p></div>
+      <div class="card"><h4>~A$3,000 · all sizes + fit/data</h4><p class="small"><b>QIDI Max4 (A$1,449)</b> + Revopoint POP 3 Plus scanner (~A$850) or clinic pressure session + PAHT-CF + foaming TPU + filtration/exhaust + DIY compression/fatigue rig (A$300–600).<br><b>Unlocks:</b> US 9–12 soles flat (single material), own scans, density variation via foaming TPU, separate PA-CF shank/counters, repeatable stiffness/fatigue data. <b>If you only need US 9 and want 3–4 materials in one job</b>, P3C Combo (A$1,899) + 2.85 mm TPU tool + hardened tool instead.</p></div>
+      <div class="card"><h4>~A$6,000 · multi-material for the full 9–12 range</h4><p class="small"><b>Bambu H3C (A$3,999)</b> — fits US 9–12 diagonally, 75A tool, 65°C chamber; plus Metro/Revopoint-class scanner, used walking-foot/post-bed sewing machine, heat press + TPU hot-melt film, lasting tools, vacuum-bag sole press. <b>Alternative:</b> Prusa XL+ dual (~A$4,315–5,000) for flat-fit independent dual extrusion.<br><b>Unlocks:</b> multi-hardness soles across the range, CF plates, cut-and-sew/strobel uppers, cupsole assembly.</p></div>
+      <div class="card"><h4>~A$10,000 · data-driven two-machine shop</h4><p class="small">Add Moticon OpenGo (~A$2,700+), ventilated workshop extraction, post-bed machine, 2–3 Hz cycling rig + ball-drop camera, bureau MJF TPU midsole benchmark; optionally a P3C for uppers/coupons and US 9 simultaneous multi-material while the H3C handles big pairs.<br><b>Beyond:</b> Kniterate (now ~$26k) / used industrial flat knitter; MJF/SLS runs for small batches; knit uppers.</p></div>
     </div>
 
     <div class="grid2">
@@ -1152,6 +1154,83 @@
     <p class="small muted">Full notes: <a href="07-execution-workflow-budget-safety.md">research/07-execution-workflow-budget-safety.md</a> · <a href="08-durability-testing-standards.md">08-durability-testing-standards.md</a></p>
   </section>
 
+  <!-- ================= MOULDS & HYBRIDS ================= -->
+  <section class="panel" id="p-moulds">
+    <h2>Moulds, cast materials &amp; hybrid construction</h2>
+    <div class="callout"><b>3D printing wins</b> on graded lattices, one-off geometry and fit; <b>moulded/formed materials win</b> on wet grip, seamless dense skins, foam economics and proven durability. The strongest shoe is usually hybrid: printed TPU lattice/fit geometry + rubber or cast-PU outsole + thermoformed heel counter/orthotic shell + an EVA/cork/Poron footbed — not a single process.</div>
+
+    <h3>When a mould or former beats printing</h3>
+    <div class="tw"><table>
+      <tr><th>Need</th><th>Better tool</th><th>Why</th></tr>
+      <tr><td>Outsole tread / wet grip</td><td>Rubber sheet (cut + bond) or <b>cast polyurethane</b> in a printed mould</td><td>60–80A rubber/PU out-grips printed TPU when wet; cast PU gives custom lugs + a seamless dense skin + replaceable wear layer.</td></tr>
+      <tr><td>Proven midsole cushioning</td><td><b>EVA block/sheet</b> (carved, die-cut, laminated) or cast flexible PU foam</td><td>EVA is the 500–800 km benchmark and cheap; foam density 0.13–0.23 g/cm³ vs solid TPU ~1.1–1.2, so bulk foam saves mass.</td></tr>
+      <tr><td>Heel counter, toe puff, orthotic shell</td><td><b>Vacuum thermoformed sheet</b> (1–2.5 mm PP / TPU / EVA / counter board) over a printed last/former</td><td>Thin, stiff, light (15–30% lighter than moulded equivalents in one industry comparison); counter board softens on lasting and stiffens on cooling.</td></tr>
+      <tr><td>Insole / midsole shell + foam core</td><td>Thermoformed TPU/PU shell filled with <b>cast flexible PU foam</b></td><td>Patent-described construction: formed shell + water-blown PU foam + fabric top; contours to the foot, light, replaceable.</td></tr>
+      <tr><td>Torsion plate / shank</td><td><b>Wet-layup carbon/glass</b> in a printed split mould or over a printed positive, vacuum-bagged</td><td>Continuous fibre is several× stiffer than chopped-fibre filament at low mass; key it into the TPU pocket (never bare under the foot).</td></tr>
+      <tr><td>Orthotic / hybrid walker footbed</td><td><b>EVA / Poron / Plastazote / cork</b> layers + printed TPU support shell</td><td>Mix by function: conformable cover, resilient EVA, stiff TPU, moisture-tolerant cork.</td></tr>
+    </table></div>
+
+    <h3>Materials you can cast or form at small scale</h3>
+    <div class="tw"><table>
+      <tr><th>Material</th><th>Examples (verify shore locally)</th><th>Process / tooling</th><th>Strengths</th><th>Watch-outs</th></tr>
+      <tr><td><b>Two-part cast PU elastomer</b></td><td>Smooth-On ReoFlex 20/30/40/50, VytaFlex 20–60A, Alumilite Flex 80; generic 60–80A cast PU</td><td>Mix A+B, degas (vacuum 2–3 min or pressure pot ~60 psi), pour into printed/silicone mould, demould 1–24 h</td><td>~20A–80A; good abrasion, tear, wet grip; can bond to roughened TPU/textile cast against it; pigments</td><td><b>Isocyanates</b> in hardener → A1P2 respirator/gloves/ventilation; moisture-sensitive (dry mould, sealed resin); density ~1.05–1.1 (heavier than foam); aromatic PU yellows; bubbles without degassing</td></tr>
+      <tr><td><b>Cast flexible PU foam</b></td><td>Smooth-On FlexFoam-iT! (6–25), Alumilite Flex-Foam</td><td>Pour into sealed mould/thermoformed shell; expands; cures in minutes–hours</td><td>Low-density cushioning, fills complex shells, bonds to fabric placed in mould</td><td>Exotherm + expansion pressure (use PETG/ABS mould, vents, not thin PLA); dry mould; compression set/hydrolysis need testing; isocyanate PPE</td></tr>
+      <tr><td><b>Silicone rubber</b></td><td>Smooth-On Ecoflex / Skin Flex / Sorta-Clear; tin-cure OOMOO for moulds</td><td>Pour into printed master box or mould</td><td>Very stretchy, soft 00-20 to ~40A, skin-safe options, great grip pads / cushion pods / fit pads</td><td>Poor abrasion/tear for road outsoles; expensive; poor glue/paint bond → mechanical interlock; best used for <b>moulds</b> and non-ground pads</td></tr>
+      <tr><td><b>Natural / SBR rubber sheet</b></td><td>Vibram, Aortha, generic 3 mm soling sheet</td><td>Cut/die-cut, abrade, halogenate rubber, contact cement + press; custom vulcanised lugs need metal mould + heat press (outsource)</td><td>Best wet grip + abrasion; 3–4 mm replaceable pads</td><td>Adhesive prep critical; cutting dust; custom treads need vulcanisation tooling</td></tr>
+      <tr><td><b>EVA block &amp; sheet</b></td><td>0.13–0.23 g/cm³ sheets/blocks 2–10 mm; Asker C ~25–55</td><td>Hot-wire CNC / CNC router / die-cut; laminate sheets with contact cement + press; compression moulding of EVA needs heat/pressure tool</td><td>Cheap, light, proven cushioning; easy to sand/shape; thermoformable for shells/insoles</td><td>Compression set/creep in heat; aging; dust when machining; primer/flame treat for bonding</td></tr>
+      <tr><td><b>Expanded TPU/PEBA beads</b></td><td>eTPU / Infinergy-style bead foam</td><td>Steam-chest moulding (industrial; not DIY) — source moulded blanks/sheets</td><td>Light + springy + durable</td><td>Industrial tooling; hard to bond well</td></tr>
+      <tr><td><b>Cork / cork-rubber / cork-latex</b></td><td>Cork sheet 2–8 mm, cork-rubber soling, agglomerated cork</td><td>Cut, laminate, heat/pressure form over a last/former; sand</td><td>Eco, warm, moisture-tolerant, good footbeds/walkers</td><td>Less resilient, can crumble under shear; seal/protect (TPU film or rubber outsole); thickness set</td></tr>
+      <tr><td><b>Poron / Plastazote / memory foams</b></td><td>Open-cell PU, cross-linked PE, memory foam</td><td>Die-cut, thermoform, stack/layer</td><td>Orthotic covers, heel pads, met pads, comfort inserts</td><td>Compression set; cover against sweat/abrasion</td></tr>
+      <tr><td><b>Thermoformable sheets</b></td><td>PP sheet, TPU sheet, EVA, cellulose-impregnated counter board, PETG</td><td>Heat 130–180°C over printed positive, vacuum/pressure form (~0.9 bar vac; ~6.9 bar pressure), cool, trim</td><td>Thin stiff heel counters, toe puffs, orthotic shells, cupsole “cups”</td><td>Thins at draw corners (2.0 → ~1.3–1.4 mm deep draw); needs draft + radii; some boards are moisture-sensitive</td></tr>
+      <tr><td><b>Carbon/glass composite</b></td><td>2×2 twill + epoxy, vacuum bag; or pre-made CF/PA plate stock</td><td>Wet layup over printed former or in printed split mould; bag; cure; trim; encapsulate</td><td>Highest stiffness/weight for plates, shanks, heel plates</td><td>Epoxy sensitisation; sharp fibre edges/dust (wet-sand, PPE); cure time; mechanical capture in TPU</td></tr>
+      <tr><td><b>Leather / wood / crepe</b></td><td>Veg-tan, stacked leather, wood, crepe rubber</td><td>Cut, skive, stitchdown/welt/laminate</td><td>Classic repairable walkers/office/orthotic shoes; breathable uppers</td><td>Weight, wet performance, skill/time; add rubber/PU top-lift</td></tr>
+    </table></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Printed moulds &amp; formers — how to</h3>
+        <h4>Negative mould for casting (PU treads, pods, heel blocks)</h4>
+        <ul class="small">
+          <li><b>Material:</b> PETG, ABS/ASA, PC or rigid resin — not thin PLA if casting exothermic PU foam or using heat. 0.6–0.8 mm nozzle, 0.16–0.24 mm layers, walls 4–8 mm + ribs.</li>
+          <li><b>Geometry:</b> split on a natural line; 3–5° draft; registration keys/cones; bolt bosses; pour spout + vent; gate into thick sections; round internals; include lug/sipe negatives + 2–4 mm base skin.</li>
+          <li><b>Finish:</b> wet-sand layer lines + filler primer or thin epoxy; dry thoroughly; release agent (e.g. Ease Release 200). Layer lines transfer to the part — fine on tread underside, sand visible sidewalls.</li>
+          <li><b>Cast:</b> weigh A/B accurately, mix slowly, degas 2–3 min or cure in a pressure pot ~60 psi, pour thin stream, cure per TDS. For &gt;5–10 parts, print a master and make a silicone mould instead.</li>
+          <li><b>Hybrid over a printed core:</b> print the TPU lattice core with <b>mechanical undercuts/ribs/perforations</b>; place in the open mould; cast 60–80A PU or foam around it so the outsole skin locks on. Roughen/prime TPU; test peel after wet aging + flex.</li>
+        </ul>
+        <h4>Positive former for thermoforming (lasts, heel counters, orthotic shells)</h4>
+        <ul class="small">
+          <li>Hollow former 2–4 mm wall, ribs, 0.5–1 mm air vents, 2–3° draft, supports off the forming face; sand/epoxy-smooth; mount on a vacuum platen (shop vac + pegboard for first tries).</li>
+          <li>Clamp sheet, heat to pliable (~130–180°C for PP/counter board), drape, pull vacuum, cool in place, trim along a modelled cut line.</li>
+          <li>Brief heat exposure: use ABS/ASA/PC or epoxy-coated former for repeated forms; PLA okay for one-offs if cooled quickly.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hybrid constructions ranked for a 600 km shoe</h3>
+        <div class="tw"><table>
+          <tr><th>#</th><th>Construction</th><th>Best for</th><th>Effort / risk</th></tr>
+          <tr><td>1</td><td><b>Printed TPU lattice midsole + replaceable rubber outsole pads + EVA/Poron footbed</b></td><td>First durable walker/road shoe; all sizes 9–12 (diagonal fit)</td><td>Low–medium; glue prep + wet traction tests</td></tr>
+          <tr><td>2</td><td><b>Printed lattice core + cast-PU outsole skin in a printed mould</b></td><td>Custom tread + premium wet grip; 600 km wear when printed TPU fails</td><td>Medium–high; isocyanate PPE, degassing, mould finish, exotherm, peel validation</td></tr>
+          <tr><td>3</td><td><b>EVA carved/stacked midsole + printed TPU outsole/arch + rubber heel/toe pods</b></td><td>Fast cushioning experiments, proven benchmark control</td><td>Medium; EVA dust, creep, layer delamination</td></tr>
+          <tr><td>4</td><td><b>Thermoformed heel counter / toe puff / orthotic shell over printed last</b></td><td>Every shoe: heel hold, toe protection, replaceable orthotic</td><td>Low–medium; keep simple geometry, vents/draft</td></tr>
+          <tr><td>5</td><td><b>Thermoformed TPU shell + cast flexible PU foam core</b></td><td>Custom insole/orthotic or comfort footbed</td><td>Medium; foam density/compression set, isocyanates</td></tr>
+          <tr><td>6</td><td><b>Cork-latex footbed + printed TPU support + rubber outsole + knit/leather upper</b></td><td>Commuter/walking/orthotic-friendly comfort shoe</td><td>Low–medium; seal cork, wet wear, thickness</td></tr>
+          <tr><td>7</td><td><b>Continuous carbon/glass plate wet-laid in printed split mould, encapsulated in TPU</b></td><td>Race/tempo plate or stiff shank after unplated shoe validated</td><td>Medium–high; epoxy PPE, sharp edges, edge pressure</td></tr>
+          <tr><td>8</td><td>Whole cast-PU sole / vulcanised rubber outsole</td><td>Production runs</td><td>High; weight, tooling cost, process control</td></tr>
+        </table></div>
+        <h3>Cheap → committed next experiments</h3>
+        <ol class="small">
+          <li><b>Rubber-pad hybrid</b> on the printed midsole: cut 3 mm rubber heel + forefoot pads, primer + contact cement, wet-ramp + peel tests. Most wet-grip benefit for almost no new tooling.</li>
+          <li><b>Thermoformed heel counter:</b> print former, vacuum-form 1.5 mm PP/TPU shells (simple vs winged); compare mass, fit, heel hold, creep after 1,000 flexes.</li>
+          <li><b>Cast-PU coupon:</b> printed split mould for a 60×40 mm tread pad; cast ReoFlex/VytaFlex 40–60 degassed; compare Shore, P80 abrasion loss, wet friction and 25 mm peel vs rubber sheet and 95A TPU. Scale only if it beats both.</li>
+          <li><b>EVA benchmark core:</b> carve/stack a 30/23 mm EVA midsole for the same last — proven cushioning control and fallback shoe.</li>
+          <li><b>PU-foam-filled TPU insole shell:</b> form 1.5 mm TPU shell, cast flexible foam, 2 mm EVA/fabric cover; compare compression set vs printed lattice insole.</li>
+        </ol>
+        <p class="small muted"><b>Tools/safety:</b> vacuum chamber + pump (A$100–300) or pressure pot; 0.1 g scale; release agent; clamps; heat gun/oven; respirator A1P2 (isocyanates/solvents), nitrile gloves, glasses. PU foam + exotherm can deform PLA moulds and pressurise sealed moulds (vents!). Epoxy is a sensitiser; carbon dust/edges need wet-sand + PPE. Vacuum vessels can implode; moisture makes PU foam bubble. Indicative materials: cast PU/foam kit ~US$30–70; silicone ~US$30–80/kg; EVA/rubber/cork sheets ~A$10–30; carbon + epoxy plate trial ~A$40–120. Verify locally.</p>
+      </div>
+    </div>
+    <p class="small muted">Full sourced note: <a href="moulds-and-hybrids.md">research/moulds-and-hybrids.md</a> — Smooth-On selector, Craig Corvin heel casting, Forward AM/BASF 3D-printed PU moulds, Formlabs thermoforming guide, FX Footwear thermoformed heel counters, FabAcademy moulding notes.</p>
+  </section>
+
   <!-- ================= SOURCES ================= -->
   <section class="panel" id="p-sources">
     <h2>Research files &amp; open questions</h2>
@@ -1169,6 +1248,7 @@
       <div class="card filelink"><a href="10-sports-use-cases.md"><b>Sports &amp; use-case requirements</b></a><span class="small muted">3.4k words · 61 sources · fit tables, sizing, benchmarks, 15-activity scorecard, overrides.</span></div>
       <div class="card filelink"><a href="orthotics-clinical-design.md"><b>Orthotics &amp; clinical evidence</b></a><span class="small muted">4.4k words · condition-by-condition evidence, IWGDF targets, design levers, spec, safety exclusions.</span></div>
       <div class="card filelink"><a href="07-execution-workflow-budget-safety.md"><b>Execution, costs, safety &amp; build plan</b></a><span class="small muted">6.6k words · stages/gates, cost tables, budget tiers, assembly/bonding, coupon tests, safety, 90-day &amp; 12-month roadmaps.</span></div>
+      <div class="card filelink"><a href="moulds-and-hybrids.md"><b>Moulds, cast materials &amp; hybrids</b></a><span class="small muted">Added 21 Dec · cast PU/foam, silicone, EVA, cork, rubber, thermoforming, printed moulds/formers, composite layup, ranked hybrid builds.</span></div>
     </div>
 
     <h3>Open questions the team flagged (decide before buying/printing)</h3>
@@ -1191,7 +1271,7 @@
 </div>
 
 <script>
-const tabs = ['start','printers','materials','sole','scanning','software','uppers','printed','durability','products','usecases','orthotics','plan','sources'];
+const tabs = ['start','printers','materials','sole','scanning','software','uppers','printed','moulds','durability','products','usecases','orthotics','plan','sources'];
 function showTab(id){
   tabs.forEach(t=>{
     const p=document.getElementById('p-'+t); if(p) p.classList.toggle('on', t===id);
@@ -1204,29 +1284,29 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
 
 /* ---------- printer presets ---------- */
 const picks = {
-  single: {
-    title: 'QIDI Max4 (no Box) — cheapest fit-safe machine for US 9–12 (A$1,449; ~A$1,800–2,100 all-in)',
-    body: '390×390×340 mm, 370°C nozzle, 120°C bed, 65°C active chamber, direct drive. Fits a US 12 sole flat (~320–330 mm) with 60 mm+ to spare for brim/prime tower; fits US 9 easily. Change walls, infill pattern and density per zone for most of the cushion/stability map; print shanks, heel counters and inserts separately and bond/mechanically capture them (or pause at a horizontal boundary).<br><b>Caveats:</b> QIDI recommends 95A and warns &lt;85A quality suffers; single melt path — no soft multi-material in one job (foaming TPU still gives density variation from one spool). Pair with a 0.6 hardened nozzle, external dry feed and enclosure filtration.<br><b>First purchase for this size range.</b>'
+  all: {
+    title: 'Bambu Lab H3C Combo — fits US 9–12 diagonally, best soft multi-material (A$3,999 / US$2,499)',
+    body: '9-tool SwapTek toolchanger, 330×320×325 mm, 350°C nozzles, 120°C bed, 65°C active chamber, AMS 3H with 7 TPU bypass positions and 2 drying slots (up to 85°C), FlexFeed 1.75 + 2.85 mm, dedicated 2.85 mm TPU tool rated to 75A.<br><b>Fit:</b> rotated ~45° a US 12 tapered sole needs a ~263–274 mm square — comfortably inside 330×320 with ~50 mm total spare; a typical 320 mm outline also fits flat along the 330 mm X axis. US 9 is easy.<br><b>Why it leads:</b> both shoes in one job, 75A + 95A + PA12-CF + PLA support, mixed nozzle sizes, near-zero purge, active chamber for PA-CF. New Nov 2026 platform with limited long-term data; 2.85 mm 75A filament was scarce in AU — secure consumables. Verify the exact outline + prime tower in Bambu Studio.'
   },
   dual: {
-    title: 'Prusa XL+ dual — independent dual extrusion that fits US 9–12 (US$2,980 dual; AU listings A$4,315–5,495)',
-    body: '360×360×360 mm, 2 independent direct-drive Nextruders (expandable to 5), 290°C nozzle, 120°C bed, open frame (optional enclosure). A US 12 outline (~330×130 mm) fits along an axis with ~20 mm margin and fits at 45° too (~337 mm box) — the fit-safe <b>two-material</b> route for the full 9–12 range. Good if you want an open ecosystem and repairability plus multi-material soles.<br><b>Caveats:</b> long inlet path may need the flex bypass — test 1.75 mm soft TPU feed before committing; 290°C limits some PA-CF grades; AU configuration/freight needs written confirmation.<br><b>CORE One+ INDX</b> (US$1,699–2,249, 4/8 passive tools) is cheaper but the standard CORE One bed (~250×220) cannot fit US 9+ soles flat; the CORE One L+ (~298×275×330) fits size 9 and is shipping after Feb 2027 — borderline for 12.'
+    title: 'Prusa XL+ dual — independent dual extrusion, fits US 9–12 flat (US$2,980 dual; AU listings A$4,315–5,495)',
+    body: '360×360×360 mm, 2 independent direct-drive Nextruders (expandable to 5), 290°C nozzle, 120°C bed, open frame (optional enclosure). Fits a US 12 outline (~330×130 mm) flat along an axis with ~20–30 mm margin, and roomy diagonally — the fit-safe <b>two-material</b> route for the full 9–12 range without relying on diagonal placement. Good for an open ecosystem and repairability.<br><b>Caveats:</b> long inlet path may need the flex bypass — test 1.75 mm soft TPU feed before committing; 290°C limits some PA-CF grades; AU configuration/freight needs written confirmation.<br><b>CORE One+ INDX</b> (US$1,699–2,249, 4/8 passive tools) has a ~250×220 bed that is too narrow even diagonally; the CORE One L+ (~298×275×330) fits size 9 and up to ~12 diagonally (shipping after Feb 2027).'
   },
-  all: {
-    title: 'Bambu Lab H3C Combo — best soft multi-material; fits US 9 to ~10.5, US 12 borderline (A$3,999 / US$2,499)',
-    body: '9-tool SwapTek toolchanger, 330×320×325 mm, 350°C nozzles, 120°C bed, 65°C active chamber, AMS 3H with 7 TPU bypass positions and 2 drying slots (up to 85°C), FlexFeed 1.75 + 2.85 mm, dedicated 2.85 mm TPU tool rated to 75A.<br><b>Fit:</b> a US 9–10.5 sole (290–305 mm outline) fits along X with margin. A US 12 sole (~320–330 mm outline) is at the bed edge: 330 mm hits the X limit with no clearance and a 45° rotation needs ~337 mm vs 320 mm Y — <b>verify the actual last outline in the slicer</b>; many size-12 lasts will need rotating/tweaking or a second larger printer.<br><b>Why it still appeals:</b> both shoes in one job, 75A + 95A + PA12-CF + PLA support, mixed nozzle sizes, near-zero purge. New Nov 2026 platform with limited long-term data and scarce 2.85 mm 75A supply in AU. If size 12 is a must-have in the same job, pair it with a Max4 for the largest pair, or choose XL+ 5T.'
+  single: {
+    title: 'QIDI Max4 (no Box) — cheapest fit-safe machine for US 9–12 flat (A$1,449; ~A$1,800–2,100 all-in)',
+    body: '390×390×340 mm, 370°C nozzle, 120°C bed, 65°C active chamber, direct drive. Fits a US 12 sole flat (~320–330 mm) with 60 mm+ to spare — no diagonal gymnastics needed; fits US 9 easily. Change walls, infill pattern and density per zone for most of the cushion/stability map; print shanks, heel counters and inserts separately and bond/mechanically capture them (or pause at a horizontal boundary).<br><b>Caveats:</b> QIDI recommends 95A and warns &lt;85A quality suffers; single melt path — no soft multi-material in one job (foaming TPU still gives density variation from one spool). Pair with a 0.6 hardened nozzle, external dry feed and enclosure filtration.<br><b>Best-value fit-safe single-material first purchase.</b>'
   },
   value: {
-    title: 'Bambu Lab P3C Combo — great toolchanger, but 256 mm bed rules it out for US 9–12 soles (A$1,899 / US$1,149)',
-    body: '7-dock SwapTek toolchanger, 5 PrintTools, AMS 3P, 6 s swaps, low purge, 256×256×260 mm, 300°C/110°C, enclosed no heater, 2.85 mm TPU tool option to 75A. At 45° a sole with 110 mm width can be at most ~252 mm long in a 256 mm square — <b>a US 9 outer sole is ~290–300 mm</b>, so it cannot be printed flat in one piece.<br><b>Use it for:</b> uppers/cages, TPU-on-textile panels, coupons, insoles, smaller feet, compliance parts. <b>Do not buy it as the only printer</b> for this project unless you accept split-printed soles or a second large-bed machine. If you add a large single-material printer (Max4) anyway, P3C becomes an excellent companion for overlays and soft small parts.'
+    title: 'Bambu Lab P3C Combo — US 9 diagonal works (tight); NOT the US 12 machine (A$1,899 / US$1,149)',
+    body: '7-dock SwapTek toolchanger, 5 PrintTools, AMS 3P, 6 s swaps, low purge, 256×256×260 mm, 300°C/110°C, enclosed no heater, 2.85 mm TPU tool option to 75A.<br><b>Fit (corrected):</b> a tapered US 9 sole needs only ~230–240 mm square rotated ~45°, so it fits the 256 mm bed with ~5–13 mm per side — workable if you keep brim small, place the prime tower in a corner pocket and verify the outline; a conservative rectangle bound would wrongly rule it out. <b>US 12 needs ~263–274 mm square — it does not fit.</b><br><b>Verdict:</b> if the project really only prints US 9 (or US 12 stays outsourced/on another machine), the P3C is the best-value multi-material toolchanger on the list. For the stated 9→12 range it cannot be the only printer; pair it with a Max4 or choose H3C/XL+ dual.'
   },
   budget: {
-    title: 'Budget entry (~A$1k) — X2D (A$1,049) or Snapmaker U1 (A$1,299): uppers, coupons, smaller shoes only',
-    body: '<b>Bambu X2D:</b> 256×256×260, 65°C heated chamber, dual nozzle (left direct TPU, right Bowden PLA support) — same bed limit as P3C, so not a US 9+ sole machine.<br><b>Snapmaker U1:</b> 4-toolchanger, 270 mm cube, tested ≥90A, published shoe print (41 h 21 m, 704 g TPU+PLA) — still under the ~305 mm square needed for a US 9 sole.<br><b>Verdict:</b> good second/coupon/upper machines or for children’s/smaller shoes, but the cheapest full-length sole printer for this size range is the QIDI Max4 at A$1,449.'
+    title: 'Budget entry (~A$1k) — X2D (A$1,049) or Snapmaker U1 (A$1,299): US 9 diagonally, not US 12',
+    body: '<b>Bambu X2D:</b> 256×256×260, 65°C heated chamber, dual nozzle (left direct TPU, right Bowden PLA support) — fits a tapered US 9 sole diagonally (~230–240 mm min square; tight, ~5–13 mm/side), not US 12.<br><b>Snapmaker U1:</b> 4-toolchanger, 270 mm cube, tested ≥90A, published shoe print (41 h 21 m, 704 g TPU+PLA) — fits US 9 diagonally with ~12–20 mm/side; US 12 (~263–274 mm) leaves 0–7 mm total, too tight.<br><b>Verdict:</b> both are good US 9 / coupon / upper machines; if 12 is in scope, the cheapest all-range printer is the QIDI Max4 at A$1,449.'
   },
   diy: {
     title: 'Open-source / DIY — Voron 2.4 350, RatRig V-Core 4.1 400, Sovol SV08 + StealthChanger/TapChanger/IDEX',
-    body: '350–400 mm class kits with independent direct-drive tools; 350 mm beds fit a US 12 sole (~330 mm) along an axis with ~20 mm clearance; 400 mm is comfortable. Short flexible paths possible; large beds. You must budget substantial engineering time for docks, XYZ offsets, tool-change macros, calibration and recovery (Klipper toolchanger plugin, slicer T0/T1 mapping, safe stop on missed pickup). Choose this only if you enjoy machine building as much as shoemaking.'
+    body: '350–400 mm class kits with independent direct-drive tools; 350 mm beds fit a US 12 sole flat along an axis (~330 mm) with ~20 mm clearance; diagonally both sizes are easy; 400 mm is comfortable. Short flexible paths possible; large beds. You must budget substantial engineering time for docks, XYZ offsets, tool-change macros, calibration and recovery (Klipper toolchanger plugin, slicer T0/T1 mapping, safe stop on missed pickup). Choose this only if you enjoy machine building as much as shoemaking.'
   }
 };
 function showPick(k){
@@ -1236,7 +1316,7 @@ function showPick(k){
   document.querySelectorAll('#printerPresets button').forEach(b=>b.classList.toggle('on', b.dataset.p===k));
 }
 document.querySelectorAll('#printerPresets button').forEach(b=>b.addEventListener('click',()=>showPick(b.dataset.p)));
-showPick('single');
+showPick('all');
 
 /* ---------- 600 km calculator ---------- */
 function calc(){
