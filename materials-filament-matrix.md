@@ -4,6 +4,8 @@
 
 ---
 
+> **⚠ Price correction (22 Dec 2026):** The prices in this file were collected from Western brand stores and local AU retail; they **overstate real filament costs by 2–4×** for commodity TPU, foaming TPU, PEBA and PA-CF. The owner’s single AliExpress search for *foaming tpu filament* found ANTINSKY TPU85A-LW at **AU$35.79/kg free shipping** (vs ~€40–45/0.7 kg for colorFabb varioShore). AliExpress audit (at least one search per product, links in the audit file): **ANTINSKY TPU85A-LW AU$35.79/kg**; **eSUN TPU-LW £17.45/0.75 kg**; **85A 1 kg from $20.66**; **95A 1 kg from $16.32** (GEEETECH); **PEBA from $27.07**; **PA12-CF $27.99–61.70** (ELEGOO PAHT-CF early-bird $33.09). Use these for budgeting; treat brand-store prices below as consistency benchmarks. Full table + links: [filament-ali-express-audit.md](filament-ali-express-audit.md) and the **Filament Finder** in `brief.html` → Materials.
+
 ## 1. Summary
 
 - **Keep the load-bearing sole in one polymer family.** Hard and soft TPU grades fuse together almost like a single part. TPU bonds weakly to PLA, PETG, ABS and PC, and studies show the PLA–TPU interface delaminating ([Springer 2025](https://link.springer.com/article/10.1007/s00170-025-17099-x)). One family covers every zone, from about 60A to 75D: soft 60–85A, 90–98A, 64–68D, and NinjaTek Armadillo at 75D.
@@ -265,7 +267,7 @@ Do not exceed vendor maximums, or spools fuse ([Prusa](https://help.prusa3d.com/
 - A hardened nozzle
 - Enclosure filtration
 
-Total cost is roughly US$450–600 in filament plus ~US$150–300 for drying and filtration *(estimate)*.
+Budget via AliExpress (22 Dec 2026 audit): roughly **A$340–500** for the filament matrix (95A ×2 kg, 85A, 90–95A, 64D, foaming TPU, PEBA, PA12-CF, PLA) plus ~A$200–300 for drying/filtration — about half the earlier Western-retail estimate (~US$450–600 + US$150–300). Full per-item table: [filament-ali-express-audit.md](filament-ali-express-audit.md).
 
 **Avoid:**
 - PLA, PETG or PLA‑CF in any structural or flexing shoe part (creep, brittleness, delamination from TPU).
